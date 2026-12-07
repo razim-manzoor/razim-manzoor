@@ -6,10 +6,10 @@ import { ChevronDown } from "lucide-react";
 import { spatialSpring } from "@/lib/motion";
 
 const groups = [
-  { title: "Web & application development", tools: ["React / Next.js", "TypeScript", "Python / FastAPI", "SQL & PostgreSQL", "REST APIs", "Git & Docker"], detail: "Interfaces, backend logic, data models, and integrations." },
-  { title: "AI & automation", tools: ["n8n / Make", "Power Automate", "Local models / Ollama", "Document search (RAG)", "Webhooks", "Browser automation"], detail: "Assistants, connected workflows, document tools, and repetitive task automation." },
-  { title: "Data & reporting", tools: ["Power BI", "DAX / Power Query", "Python / Pandas", "SQL", "Tableau", "Data validation"], detail: "Data preparation, reporting models, and useful operational metrics." },
-  { title: "Business analysis", tools: ["Requirements gathering", "Process mapping", "KPI definition", "Stakeholder communication", "ROI analysis", "Project scoping"], detail: "Understanding the need, defining the work, and checking that the result is useful." },
+  { title: "Business & operations analysis", tools: ["Process mapping (BPMN)", "Requirements & BRDs", "Cost reconciliation", "KPI reporting & SOPs", "Client onboarding", "Stakeholder coordination"], detail: "Mapping operational workflows, reconciling financial exceptions, and defining measurable requirements." },
+  { title: "Data & BI reporting", tools: ["Power BI", "DAX / Power Query", "SQL (Postgres, DuckDB)", "Python (Pandas, Plotly)", "Advanced Excel", "Data validation"], detail: "Dimensional modeling, cross-source reconciliation, and reproducible operational metrics." },
+  { title: "Workflow & AI automation", tools: ["Power Automate", "UiPath RPA", "IBM BAW", "Local RAG (Ollama, BM25)", "Human-in-the-loop", "n8n / Webhooks"], detail: "Automating recurring finance and operations handoffs with review controls and private document search." },
+  { title: "Web & client portals", tools: ["Next.js / React", "TypeScript", "Sanity CMS", "Cloudflare Workers / D1", "SQLite CRMs", "GA4 attribution"], detail: "Commercial intake portals, CMS workflows, and lightweight CRM backends." },
 ];
 
 export default function SkillsGrid() {

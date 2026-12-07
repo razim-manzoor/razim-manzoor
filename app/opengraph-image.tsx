@@ -52,7 +52,7 @@ export default async function Image() {
                 </div>
 
                 <div style={{ fontSize: 40, marginTop: 50, color: '#A0A0A0', letterSpacing: '-0.02em' }}>
-                    Websites, Apps, AI & Automation
+                    Business Analysis, BI & Automation
                 </div>
             </div>
         ),

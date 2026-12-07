@@ -68,7 +68,7 @@ export interface UserData {
 
 export const USER_DATA: UserData = {
   name: "Razim Manzoor",
-  role: "Business Analyst & Developer (MBA) | Web, AI & Automation",
+  role: "Business Analyst | Reporting, Operations & Automation",
   location: "Dubai, UAE",
   availability: "Visit Visa (Immediate Joiner) | Dubai, UAE",
   contact: {
@@ -77,92 +77,92 @@ export const USER_DATA: UserData = {
     linkedin: "https://www.linkedin.com/in/razim-manzoor",
   },
   summary:
-    "I build websites, applications, AI tools, automations, and dashboards around business needs. My background combines an MBA in Data Science & Analytics with hands-on work in business analysis, development, and reporting.",
+    "MBA in Data Science & Analytics and B.Com graduate working across commercial cost reconciliation, stakeholder requirements, Power BI reporting, SQL/Python analysis, and workflow automation.",
   detailedBio: [
-    "I work across business analysis and technical implementation: understanding a process, defining what needs to change, and building tools that help people do the work.",
-    "Based in Dubai and open to roles and project work. Junior and associate opportunities are welcome, particularly in business analysis, development, AI and automation, or data and BI.",
+    "I bridge business operations and technical delivery: mapping workflows, reconciling commercial figures, and building reporting or automation systems that replace manual work.",
+    "Based in Dubai on a Visit Visa (immediate joiner) and open to full-time Business Analyst, Business Intelligence, Commercial Analyst, and Operations Coordinator roles as well as scoped client work.",
   ],
   stats: [
-    { label: "Delivery Speedup", value: "Weeks vs Months" },
-    { label: "Manual Effort Saved", value: "80%" },
+    { label: "Data Modeling Scale", value: "99,441 Orders" },
+    { label: "DAX-vs-SQL Checks", value: "102 Verified" },
     { label: "Location & Joining", value: "Dubai / Immediate" },
   ],
   recruiterSnapshot: [
-    { label: "Location & availability", value: "Dubai, UAE · Available immediately" },
-    { label: "Roles of interest", value: "Business analysis, web development, AI / automation, and data / BI" },
+    { label: "Location & availability", value: "Dubai, UAE · Visit Visa · Immediate Joiner" },
+    { label: "Target roles", value: "Business Analysis, Business Intelligence (Power BI), Commercial & Operations Coordination" },
     { label: "Qualifications", value: "MBA in Data Science & Analytics · B.Com in Computer Applications" },
-    { label: "Working arrangements", value: "Full-time and contract opportunities; on-site, hybrid, or remote" },
+    { label: "Working arrangements", value: "Full-time roles and contract projects; on-site or hybrid in UAE" },
   ],
   hiringSignals: [
-    "Business requirements and process analysis, supported by an MBA in Data Science & Analytics.",
-    "Hands-on work with web applications, Python, SQL, Power BI, and automation tools.",
-    "Experience with business workflows at Resemble Systems and data work at Luminar Technolab.",
-    "Independent development of applications and automation tools, from requirements to deployment.",
+    "Commercial cost reconciliation, invoice auditing, and stakeholder requirements backed by an MBA and B.Com.",
+    "Hands-on BI modeling and validation across Power BI (DAX, Power Query), SQL (PostgreSQL, DuckDB), Python, and Advanced Excel.",
+    "Enterprise process automation experience at Resemble Systems (Power Automate, IBM BAW, Azure) and data validation at Luminar Technolab.",
+    "Independent delivery of analytics dashboards, client onboarding portals, CRM workflows, and private document search tools.",
   ],
   proofPoints: [
     "MBA in Data Science & Analytics",
-    "Business Analysis & Process Mining",
-    "Full-Stack Web & MVP Development",
-    "Power BI (Advanced DAX) & SQL Pipelines",
-    "AI Agents, Local RAG & RPA Automation",
+    "Commercial & Invoice Reconciliation",
+    "Power BI (DAX) & SQL Pipelines",
+    "Process Mapping (BPMN) & BRDs",
+    "Power Automate, UiPath & IBM BAW",
     "Dubai Visit Visa, Immediate Joiner",
   ],
   focusAreas: [
     {
-      title: "Business Analysis & Strategic Scoping",
+      title: "Business Analysis & Operations Governance",
       detail:
-        "Requirement elicitation, process mining across multi-tier client operations, KPI modeling, and conducting ROI analyses to eliminate operational bottlenecks and protect margins.",
+        "Process mapping (BPMN), BRDs and user stories, stakeholder coordination, SOP documentation, and structured client onboarding and handover workflows.",
     },
     {
-      title: "Websites & Full-Stack Web Platforms",
+      title: "Business Intelligence & Data Validation",
       detail:
-        "High-performance business websites, turnkey SaaS platforms, and client portals engineered using a stack selected for the project.",
+        "Star-schema data modeling in Power BI (DAX, Power Query), SQL pipelines in PostgreSQL and DuckDB, Python data validation, and decision-ready KPI reporting.",
     },
     {
-      title: "AI Agents & Intelligent Automation",
+      title: "Workflow Automation & Applied AI",
       detail:
-        "24/7 conversational sales agents on WhatsApp and web, private on-premises document intelligence (Local RAG), and automated workflows with n8n, Power Automate, and Playwright RPA.",
+        "Finance and operations automation in Power Automate, IBM BAW, and UiPath RPA, six-stage CRM workflows, and privacy-first local RAG search tools.",
     },
     {
-      title: "Data Ecosystem & Decision Dashboards",
+      title: "Commercial Web & Intake Portals",
       detail:
-        "Automated data pipelines in Python and SQL, customer segmentation models, and interactive Power BI executive dashboards with scheduled refreshes and clear operational metrics.",
+        "Structured client intake flows, campaign attribution (GA4/UTM), and CMS-backed portals built cleanly around real operational handoffs.",
     },
   ],
   skills: {
     business: [
-      "Business Strategy & Strategic Planning",
-      "Requirement Elicitation & Stakeholder Management",
-      "Process Mining & Bottleneck Removal",
-      "ROI Analysis & Financial Modeling",
-      "KPI Modeling & Executive Decision Dashboards",
-      "Vendor Evaluation & Technical Roadmapping",
+      "Process Mapping (BPMN)",
+      "Requirements Gathering & BRDs",
+      "Invoice & Cost Reconciliation",
+      "KPI Reporting & Variance Tracking",
+      "Client Onboarding & Handover SOPs",
+      "Stakeholder Coordination",
     ],
     technical: [
-      "Power BI (Advanced DAX, Power Query) & Tableau",
-      "Python (Pandas, NumPy, Scikit-learn, FastAPI)",
-      "SQL (PostgreSQL, MS SQL) & Relational Data Modeling",
-      "Next.js 16, React 19, TypeScript & Modern Web Standards",
-      "Generative AI, Local RAG Architectures & Prompt Engineering",
-      "Autonomous Workflow Agents, n8n & Webhooks",
-      "Power Automate, UiPath RPA & Playwright Automation",
-      "IBM BAW (Business Automation Workflow)",
-      "Microsoft Azure Cloud Infrastructure",
-      "Git, REST APIs & Docker",
+      "Power BI (DAX, Power Query) & Tableau",
+      "SQL (PostgreSQL, DuckDB) & Dimensional Modeling",
+      "Python (Pandas, Plotly, Streamlit, FastAPI)",
+      "Advanced Excel (XLOOKUP, Pivot Tables)",
+      "Power Automate, UiPath RPA & IBM BAW",
+      "CRM Pipelines, GA4 Attribution & SQLite",
+      "Next.js, TypeScript & Sanity CMS",
+      "Local RAG (Ollama, ChromaDB, BM25)",
+      "Microsoft Azure, Cloudflare Workers & D1",
     ],
   },
   experience: [
     {
       id: 0,
-      role: "Independent AI & Business Solutions Consultant",
-      company: "Self-Employed",
+      role: "Independent Business & Data Solutions Consultant",
+      company: "Client Engagements (Dubai & International)",
       location: "Dubai, UAE",
-      period: "2025 - Present",
+      period: "2025 – Present",
       achievements: [
-        "Reduced sales prospecting cycle time by 80% by architecting an automated lead intelligence web app utilizing Playwright RPA to scrape map targets and migrate verified records directly into client data stores.",
-        "Engineered an end-to-end sales enablement CRM featuring embedded call/WhatsApp playbooks and deal-tracking dashboards, boosting daily outbound sales outreach capacity by 2x.",
-        "Engineered Career-Ops, a local-first workspace orchestrating local Qwen LLMs and a custom Chrome extension to extract JDs, generate ATS-tailored LaTeX resumes, and manage pipeline velocity across interactive Kanban views.",
-        "Delivered a bespoke client web platform with 100% on-schedule milestone execution by managing the full technical lifecycle from stakeholder requirements gathering to deployment.",
+        "Audited campaign invoices and vendor cost allocations across 6 Dubai client accounts, resolving unbilled pass-through costs and variances.",
+        "Analyzed 16,637 direct-mail records in Python with an interactive Plotly dashboard to surface response drivers for campaign planning.",
+        "Delivered client portals and multi-step onboarding workflows for UAE and international firms, integrating GA4 attribution and CMS control.",
+        "Built a UAE B2B prospect pipeline and six-stage CRM (SQLite, Google Sheets) automating deduplication and structured outreach.",
+        "Designed billing reconciliation workflows in UiPath RPA and Python, pairing automated exception flags with human approval before sign-off.",
       ],
     },
     {
@@ -170,12 +170,12 @@ export const USER_DATA: UserData = {
       role: "Data Science Intern",
       company: "Luminar Technolab",
       location: "Kerala, India",
-      period: "Jun 2024 - Mar 2025",
+      period: "Jun 2024 – Mar 2025",
       achievements: [
-        "Enhanced forecasting throughput and predictive accuracy across business test scenarios by developing scalable data and analytics pipelines in Python and SQL.",
-        "Projected a 15% revenue uplift for targeted sales campaigns by engineering a predictive customer segmentation machine learning pipeline.",
-        "Slashed reporting latency by 95% (from 3 days to under 2 hours) by orchestrating the end-to-end migration of legacy reporting workflows to interactive Power BI dashboards.",
-        "Eliminated reporting anomalies and ensured high-fidelity executive metrics by engineering automated data validation scripts across multi-source datasets.",
+        "Built interactive Power BI dashboards over multi-table business datasets, defining KPI measures and self-serve filters.",
+        "Wrote SQL and Python validation checks across multi-source extracts to detect schema mismatches and data inconsistencies.",
+        "Trained and evaluated supervised machine learning and deep learning models (Scikit-learn, TensorFlow) for forecasting and classification.",
+        "Prepared clean feature datasets in Python and SQL to benchmark predictive model performance and customer cohorts.",
       ],
     },
     {
@@ -183,13 +183,13 @@ export const USER_DATA: UserData = {
       role: "Associate AI & Data Analytics Engineer",
       company: "Resemble Systems",
       location: "Kochi, India",
-      period: "Nov 2023 - May 2024",
+      period: "Nov 2023 – May 2024",
       achievements: [
-        "Delivered enterprise consulting and workflow solutions for regional corporate clients under Resemble Systems' official IBM Partnership, leveraging IBM BAW and AI automation.",
-        "Slashed repetitive manual data processing time by 45% by spearheading a finance process automation initiative using Power Automate.",
-        "Drove a 20% cycle time efficiency gain by conducting process mining across multi-tier client operations to identify and eliminate workflow bottlenecks.",
-        "Guided executive staffing and retention decisions by architecting interactive HR analytics dashboards in Power BI unifying workforce engagement and attrition metrics.",
-        "Ensured operational high availability and enterprise security compliance by deploying scalable cloud automation modules on Microsoft Azure.",
+        "Built HR analytics dashboards in Power BI tracking engagement and attrition to inform staffing and retention reviews.",
+        "Automated recurring finance workflows in Power Automate, eliminating manual spreadsheet copy-paste across team handoffs.",
+        "Configured multi-step case and approval workflows in IBM BAW, establishing clear task routing, ownership, and status visibility.",
+        "Mapped operational processes to surface approval bottlenecks and document practical standard operating procedures (SOPs).",
+        "Supported deployment, environment setup, and testing of business workflow automations on Microsoft Azure.",
       ],
     },
   ],
@@ -198,104 +198,104 @@ export const USER_DATA: UserData = {
       degree: "Master of Business Administration (MBA)",
       field: "Data Science & Analytics",
       institution: "JAIN University",
-      year: "2021 - 2023",
+      year: "2021 – 2023",
       details:
-        "Coursework: Financial Modeling, Business Statistics, Marketing Analytics, Strategic Decision Making, Applied Machine Learning.",
+        "Coursework: Financial Analysis, Business Statistics, Marketing Analytics, Strategic Management.",
     },
     {
       degree: "Bachelor of Commerce (B.Com)",
       field: "Computer Applications",
       institution: "Kannur University",
-      year: "2018 - 2021",
+      year: "2018 – 2021",
       details:
-        "Coursework: Financial Accounting, Business Law, Corporate Taxation, Database Systems, Software Programming.",
+        "Focus: Computer Applications, Accounting Principles, Financial Management.",
     },
   ],
   projects: [
     {
-      title: "OmniFlow: WhatsApp & CRM Lead Engine",
-      metric: "Sub-30s Response",
-      serviceTrack: "Operations & Workflow Automation",
-      tech: ["n8n", "Python", "WhatsApp Cloud API", "HubSpot", "PostgreSQL"],
-      link: "https://www.linkedin.com/in/razim-manzoor",
+      title: "Olist Marketplace Delivery & Customer Experience BI",
+      metric: "99,441 Orders · 102 Parity Checks",
+      serviceTrack: "Business Intelligence & Data Modeling",
+      tech: ["Power BI", "DAX", "Power Query", "DuckDB", "SQL", "PBIP / TMDL"],
+      link: "https://github.com/razim-manzoor/gcc-omnichannel-retail-control-tower",
       description:
-        "An automated pipeline that captures web leads, enriches their company data, updates the CRM, and sends an instant WhatsApp alert to the on-duty sales rep with a one-tap reply link.",
+        "End-to-end 10-table Power BI star schema analyzing 99,441 marketplace orders and 112,650 line items, backed by DuckDB/SQL preparation and automated DAX-vs-SQL validation.",
       caseStudy:
-        "Built using n8n and Python microservices to bridge incoming webhooks with WhatsApp Cloud API and HubSpot. Eliminates the hours leads normally sit untouched in an inbox.",
+        "Modeled raw relational marketplace exports into a 10-table star schema (.pbip/TMDL) with 30 DAX measures and a 3-page drillthrough report isolating delivery SLA bottlenecks and seller delays.",
       problem:
-        "Inbound website leads sit cold for 4-8 hours before a rep notices them, while salespeople waste half their morning copy-pasting customer info between forms and spreadsheets.",
+        "Multi-table operational exports often produce inconsistent KPI totals across filter contexts when transformation logic differs between SQL pipelines and BI measures.",
       solution:
-        "An automated pipeline that instantly validates incoming inquiries, creates clean CRM deals, and pings the right rep's phone in under 30 seconds with pre-addressed chat links.",
+        "Prepared clean dimensional tables in DuckDB and SQL, authored reusable DAX measures in Power BI, and ran 102 automated DAX-vs-SQL parity checks across 13 filter contexts.",
       impact:
-        "Slashed lead response time from hours to under 30 seconds, eliminated lead drop-off, and saved sales reps 10+ hours of manual data entry every week.",
+        "Delivered a verified, drillthrough-enabled Power BI decision report tracing late deliveries across regions, sellers, and product categories with zero metric drift.",
     },
     {
-      title: "Local RAG: Secure Enterprise Document Intelligence",
-      metric: "100% Private / 0 Cloud API Fees",
-      serviceTrack: "Applied AI & Local Models",
+      title: "Client Eligibility & Lead Intake Portal",
+      metric: "5-Step Flow · GA4 & UTM",
+      serviceTrack: "Commercial Client Delivery & Lead Ops",
+      tech: ["Next.js 16", "React 19", "TypeScript", "Google Analytics 4", "Resend API"],
+      link: "https://www.linkedin.com/in/razim-manzoor",
+      description:
+        "Production commercial portal featuring a 5-step eligibility assessment that assigns reference tracking codes, captures UTM attribution, and routes qualified inquiries.",
+      caseStudy:
+        "Built structured intake routing, conversion event tracking in GA4, and configuration-driven updates so non-technical advisors can maintain portal options without engineering help.",
+      problem:
+        "Service advisors lose time qualifying unvetted inquiries over chat when prospect eligibility criteria and campaign sources are not captured upfront.",
+      solution:
+        "Replaced free-form contact boxes with a guided 5-step eligibility workflow, structured lead summaries via Resend, and automated GA4 conversion tracking.",
+      impact:
+        "Delivered a live lead-qualification funnel with transparent source attribution and consistent advisor routing from first click to consultation.",
+    },
+    {
+      title: "Campaign Operations & Direct-Mail Analytics",
+      metric: "16,637 Records · 6 Accounts",
+      serviceTrack: "Commercial Reconciliation & Analytics",
+      tech: ["Python", "Pandas", "Plotly", "UiPath RPA", "Excel"],
+      link: "https://www.linkedin.com/in/razim-manzoor",
+      description:
+        "Commercial engagement for a Dubai direct-marketing agency combining 6-account invoice reconciliation with interactive Python/Plotly campaign driver analysis.",
+      caseStudy:
+        "Audited supplier pass-through charges across six client accounts, explored 16,637 historical response records in Python/Plotly, and scoped UiPath RPA validation checks.",
+      problem:
+        "Unallocated vendor expenses caused margin leakage across client billing cycles, while campaign teams lacked interactive visibility into response drivers.",
+      solution:
+        "Produced reconciled account schedules flagging missing cost allocations, built an interactive Plotly HTML explorer, and designed human-in-the-loop RPA checks.",
+      impact:
+        "Surfaced billing variances prior to client sign-off and gave campaign planners clear visibility into audience and channel response patterns.",
+    },
+    {
+      title: "LiquidityAI: Accounts Receivable Triage Prototype",
+      metric: "Human-in-the-Loop AR Queue",
+      serviceTrack: "Financial Workflows & Python Automation",
+      tech: ["Python", "Pandas", "Streamlit", "SQLite", "REST APIs"],
+      link: "https://www.linkedin.com/posts/razim-manzoor_the-operational-efficiency-post-activity-7411345989959147520-ghxo",
+      description:
+        "Python overdue-invoice triage workflow segmenting VIP and high-risk accounts with a Streamlit review queue requiring human sign-off on high-value reminders.",
+      caseStudy:
+        "Built risk-tier classification rules and a Streamlit approval UI so finance operators review draft reminders before anything goes to key client accounts.",
+      problem:
+        "Automated collections tools risk damaging strategic client relationships if VIP accounts receive blanket overdue notices alongside high-risk balances.",
+      solution:
+        "Separated accounts by risk and relationship tier and enforced an explicit human-review gate inside Streamlit prior to sending high-value reminders.",
+      impact:
+        "Demonstrates practical human-in-the-loop financial workflow control balancing collections cadence with account sensitivity.",
+    },
+    {
+      title: "Local RAG: Private Document Search Assistant",
+      metric: "100% Local / Offline Q&A",
+      serviceTrack: "Applied AI & Knowledge Retrieval",
       tech: ["Ollama", "DeepSeek", "ChromaDB", "BM25 Hybrid Search", "Python"],
       link: "https://www.linkedin.com/posts/razim-manzoor_rag-llm-ai-activity-7313875466493259776-90vf",
       description:
-        "A privacy-first retrieval-augmented generation (RAG) assistant allowing secure querying of internal PDFs and documents with zero external cloud exposure.",
+        "Privacy-first retrieval-augmented generation (RAG) assistant enabling natural-language search across internal PDFs with zero external cloud exposure.",
       caseStudy:
-        "Engineered with Ollama, DeepSeek, and ChromaDB vector search running locally. Combines vector embeddings with BM25 hybrid search to ensure high retrieval precision and sub-second query response times.",
+        "Paired dense vector embeddings in ChromaDB with BM25 lexical ranking and local Ollama inference to retrieve exact policy clauses and tables cleanly.",
       problem:
-        "Companies possess sensitive contracts and internal manuals, but strict data compliance prevents them from uploading confidential files to third-party cloud APIs.",
+        "Organizations holding sensitive contracts and SOPs cannot send confidential internal PDFs to third-party public AI APIs.",
       solution:
-        "A completely isolated, local-first search assistant that indexes internal documents and answers complex operational questions with verified source citations.",
+        "Built an offline hybrid retrieval pipeline combining semantic similarity and exact keyword matching with grounded source citations.",
       impact:
-        "Guarantees 100% data privacy with zero bytes sent to public clouds, cuts internal document lookup time from 40 minutes to 15 seconds, and operates with zero recurring API fees.",
-    },
-    {
-      title: "LaunchPad: Rapid Production SaaS Platform",
-      metric: "Shipped in 14 Days",
-      serviceTrack: "Web Applications & Digital Products",
-      tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Supabase", "Stripe"],
-      link: "https://www.linkedin.com/posts/razim-manzoor_productmanagement-businessstrategy-dubai-activity-7402331627022192640-u-II",
-      description:
-        "A production-ready full-stack web application with user authentication, role-based dashboards, Stripe subscription billing, and database backends built in a rapid 2-week sprint.",
-      caseStudy:
-        "Built on Next.js 16 App Router, React 19, and Supabase. Combines clean UI design with sub-second page performance, automated email notifications, and mobile responsiveness.",
-      problem:
-        "Founders and businesses waste 4-6 months and tens of thousands of dollars waiting for slow agencies just to build a functional web platform or customer portal.",
-      solution:
-        "A modern full-stack web application engineered for rapid delivery, shipping auth, database, payments, and dashboards in days instead of months.",
-      impact:
-        "Delivered a complete, deployable platform in under 2 weeks, allowing the client to start onboarding users and testing market demand immediately without burning runway.",
-    },
-    {
-      title: "LiquidityAI: Automated Accounts Receivable Engine",
-      metric: "80% Follow-Up Effort Saved",
-      serviceTrack: "Business Automation & Finance",
-      tech: ["Python", "Pandas", "Streamlit", "Multi-Agent Logic", "REST APIs"],
-      link: "https://www.linkedin.com/posts/razim-manzoor_the-operational-efficiency-post-activity-7411345989959147520-ghxo",
-      description:
-        "An autonomous Python workflow for overdue invoice recovery that reduces routine accounting follow-up effort by 80% while preserving client relationships.",
-      caseStudy:
-        "Built with Python and Streamlit, implementing dual-tier risk prioritization (VIP vs. High Risk) and a human-in-the-loop review portal for high-value accounts.",
-      problem:
-        "Finance teams spend 15+ hours every week manually cross-referencing bank spreadsheets and drafting repetitive, awkward reminder emails for overdue accounts.",
-      solution:
-        "An automated pipeline that parses balance sheets, groups clients into priority buckets, and prepares scheduled reminders before invoices go delinquent.",
-      impact:
-        "Saves over 15 hours of manual work weekly, accelerates cash collection cycles, and protects key client relationships with polite, staged communication.",
-    },
-    {
-      title: "ExecutivePulse: Live BI & Decision Dashboard",
-      metric: "3 Days to 2 Hours Latency",
-      serviceTrack: "Data Intelligence & Analytics",
-      tech: ["Power BI", "DAX", "SQL", "Python", "Power Query"],
-      link: "https://www.linkedin.com/in/razim-manzoor",
-      description:
-        "An automated business intelligence system that pulls live data from Stripe, sales CRMs, and operations into a clean visual dashboard with automated morning KPI digests.",
-      caseStudy:
-        "Designed star-schema data models in Power BI and SQL, connecting disconnected sales and operational data into auto-refreshing visual screens accessible on desktop and mobile.",
-      problem:
-        "Leadership teams make critical growth and hiring decisions based on two-week-old spreadsheet exports full of broken formulas and conflicting numbers.",
-      solution:
-        "A centralized, automated business intelligence model that pulls directly from operational tools and presents clean, trustworthy KPIs in real time.",
-      impact:
-        "Cut monthly reporting from 3 full days of manual copy-paste down to a 2-hour review, giving leadership real-time visibility into revenue, churn, and operational capacity.",
+        "Enables reliable Q&A over internal manuals and contracts completely on-premises with zero external data transmission.",
     },
   ],
   certifications: [
@@ -304,6 +304,5 @@ export const USER_DATA: UserData = {
     "Google Data Analytics Specialisation (Coursera)",
     "KPMG Data Analytics Consulting Virtual Internship (Forage)",
     "Accenture Data Analytics & Visualisation Virtual Experience (Forage)",
-    "1st Place, Strategic Marketing Case Competition (Encore 2020)",
   ],
 };

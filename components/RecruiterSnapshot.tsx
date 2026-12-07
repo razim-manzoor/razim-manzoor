@@ -11,15 +11,15 @@ export default function RecruiterSnapshot() {
         <div className="section-heading">
           <h2 className="section-title">Business understanding.<br />Practical technical work.</h2>
           <p className="section-description">
-            An MBA in Data Science & Analytics, experience in business workflows and reporting, and hands-on development of web applications and automation tools.
+            An MBA in Data Science & Analytics and B.Com backed by experience in commercial reconciliation, Power BI reporting, workflow automation, and client portals.
           </p>
         </div>
         <div className="recruiter-layout">
           <div>
             <h3 className="text-xl font-semibold">Open to the right opportunity</h3>
-            <p className="mt-3 text-base leading-relaxed text-[var(--muted)]">Junior and associate roles are welcome. I am interested in work where I can understand a business problem, build useful tools, and keep developing my skills with a team.</p>
+            <p className="mt-3 text-base leading-relaxed text-[var(--muted)]">Available immediately in Dubai for analytical, operations, and systems roles where structured processes and reliable reporting matter.</p>
             <ul className="mt-5 flex flex-wrap gap-2" aria-label="Roles of interest">
-              {["Business analysis", "Web development", "AI & automation", "Data & BI"].map((role) => <li key={role} className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm">{role}</li>)}
+              {["Business analysis", "Business intelligence (Power BI)", "Operations & reconciliation", "Automation & AI"].map((role) => <li key={role} className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm">{role}</li>)}
             </ul>
             <dl className="mt-7 divide-y divide-[var(--border)]">
               {USER_DATA.recruiterSnapshot.map((fact) => <div key={fact.label} className="py-4"><dt className="text-sm text-[var(--muted)]">{fact.label}</dt><dd className="mt-1 text-sm font-medium leading-relaxed">{fact.value}</dd></div>)}

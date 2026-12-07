@@ -15,15 +15,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Razim Manzoor | Websites, Apps, AI & Automation",
-  description: "Websites, applications, AI tools, automation, and dashboards built around business needs. Razim Manzoor, MBA in Data Science & Analytics, based in Dubai.",
+  title: "Razim Manzoor | Business Analysis, BI & Automation",
+  description: "Commercial analysis, Power BI reporting, SQL/Python validation, workflow automation, and client systems built around business needs. Razim Manzoor, MBA in Data Science & Analytics, Dubai.",
   keywords: [
     "Business Analyst Dubai",
-    "Full Stack Developer Dubai",
-    "AI Automation Engineer UAE",
+    "Business Intelligence Analyst Dubai",
+    "Power BI Specialist UAE",
+    "Operations Coordinator Dubai",
+    "Workflow Automation UAE",
     "Data Analyst Dubai",
-    "Systems Analyst UAE",
-    "Power BI Specialist",
     "Razim Manzoor",
   ],
   authors: [{ name: "Razim Manzoor", url: "https://www.razim.work" }],
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Razim Manzoor | Websites, Apps, AI & Automation",
-    description: "Business understanding and hands-on development. Explore services, experience, and ways to work together.",
+    title: "Razim Manzoor | Business Analysis, BI & Automation",
+    description: "Business understanding, Power BI reporting, and workflow automation. Explore services, experience, and ways to work together.",
     url: "https://www.razim.work",
     siteName: "Razim Manzoor Portfolio",
     locale: "en_AE",
@@ -49,8 +49,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Razim Manzoor | Websites, Apps, AI & Automation",
-    description: "Business understanding and hands-on development. Explore services, experience, and ways to work together.",
+    title: "Razim Manzoor | Business Analysis, BI & Automation",
+    description: "Business understanding, Power BI reporting, and workflow automation. Explore services, experience, and ways to work together.",
     images: ["/opengraph-image"],
   },
 };

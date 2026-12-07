@@ -72,17 +72,17 @@ function Opening({ mode, reduced }) {
     <div className="opening-body">
       <div className="opening-copy">
         <h2>{hiring ? <>Business understanding.<br /><span>Practical technical work.</span></> : <>From business problem<br />to <span>working system.</span></>}</h2>
-        <p>{hiring ? 'My background combines an MBA in Data Science & Analytics with hands-on work in business analysis, development, and reporting.' : 'I build websites, applications, AI tools, automations, and dashboards around what your business needs.'}</p>
+        <p>{hiring ? 'My background combines an MBA in Data Science & Analytics and B.Com with hands-on work in commercial cost reconciliation, Power BI reporting, and workflow automation.' : 'I build business systems, reporting dashboards, workflow automations, and web portals around what your operation needs.'}</p>
         <div className="opening-actions">
           <a className="action-primary" href={hiring ? RESUME_URL : '#services'} target={hiring ? '_blank' : undefined} rel={hiring ? 'noopener noreferrer' : undefined}>{hiring ? <><Download size={17} aria-hidden="true" /> Résumé PDF</> : <>Explore services <ArrowDown size={17} aria-hidden="true" /></>}</a>
           <a className="editorial-link" href="#dossier">{hiring ? 'Explore my background' : 'Hiring? View my background'}<ArrowUpRight size={17} aria-hidden="true" /></a>
           {mode === 'all' && <a className="editorial-link" href={RESUME_URL} target="_blank" rel="noopener noreferrer">Résumé PDF<Download size={17} aria-hidden="true" /></a>}
         </div>
-        <p className="opening-qualification">MBA in Data Science & Analytics.<br />Business analysis. Hands-on development.</p>
+        <p className="opening-qualification">MBA in Data Science & Analytics.<br />Business analysis, BI & workflow automation.</p>
       </div>
       <motion.figure className="editorial-portrait" initial={{ y: reduced ? 0 : 14, clipPath: reduced ? 'inset(0% 0% 0% 0%)' : 'inset(0% 0% 8% 0%)' }} animate={{ y: 0, clipPath: 'inset(0% 0% 0% 0%)' }} transition={{ duration: reduced ? 0 : 0.78, ease }}>
         <div className="portrait-matte"><Image src={portrait} alt="Razim Manzoor" priority sizes="(max-width: 700px) 280px, 336px" /></div>
-        <figcaption><span>Business analyst & developer</span></figcaption>
+        <figcaption><span>Business analysis, BI & automation</span></figcaption>
       </motion.figure>
     </div>
     <div className="opening-signature" aria-hidden="true">
@@ -142,9 +142,9 @@ function ServiceIndex({ selected, setSelected, reduced }) {
 
 function Hiring({ reduced, onOpenMessage }) {
   return <section id="dossier" tabIndex={-1} className="portfolio-section editorial-hiring"><div className="site-wrap">
-    <div className="section-heading"><h2 className="section-title">Business, data<br /><span>& development.</span></h2><p className="section-description">An MBA in Data Science & Analytics, experience in business workflows and reporting, and hands-on development of web applications and automation tools.</p></div>
+    <div className="section-heading"><h2 className="section-title">Business, BI<br /><span>& automation.</span></h2><p className="section-description">An MBA in Data Science & Analytics and B.Com backed by experience in commercial reconciliation, Power BI reporting, workflow automation, and client portals.</p></div>
     <div className="career-layout">
-      <aside className="career-summary"><h3>Open to the right opportunity</h3><p>Junior and associate roles are welcome. I am interested in work where I can understand a business problem, build useful tools, and keep developing my skills with a team.</p><ul className="role-interests" aria-label="Roles of interest">{['Business analysis', 'Web development', 'AI & automation', 'Data & BI'].map(role => <li key={role}>{role}</li>)}</ul>
+      <aside className="career-summary"><h3>Open to the right opportunity</h3><p>Available immediately in Dubai for analytical, operations, and systems roles where structured processes and reliable reporting matter.</p><ul className="role-interests" aria-label="Roles of interest">{['Business analysis', 'Business intelligence (Power BI)', 'Operations & reconciliation', 'Automation & AI'].map(role => <li key={role}>{role}</li>)}</ul>
         <dl>{USER_DATA.recruiterSnapshot.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
         <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="action-primary"><Download size={17} aria-hidden="true" />Download résumé PDF</a>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="editorial-link">Discuss a role on WhatsApp<ArrowUpRight size={17} aria-hidden="true" /></a>
