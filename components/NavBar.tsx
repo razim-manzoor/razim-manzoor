@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, FileText, MessageCircle } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { RESUME_URL, WHATSAPP_URL } from "@/lib/contact";
 import { snappySpring, spatialSpring } from "@/lib/motion";
+import { trackPortfolioEvent } from "@/lib/telemetry";
 
 const navLinks = [
   { name: "Work", href: "#work" },
@@ -15,6 +18,10 @@ const navLinks = [
 ];
 
 export default function NavBar({ activeSection }: { activeSection?: string } = {}) {
+  const pathname = usePathname() || "/";
+  const isHome = pathname === "/";
+  const isWorkRoute = pathname.startsWith("/work");
+  const effectiveActive = isWorkRoute ? "#work" : activeSection;
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -47,16 +54,17 @@ export default function NavBar({ activeSection }: { activeSection?: string } = {
     <header className="site-header">
       <div className="site-wrap">
         <nav aria-label="Primary navigation" className="site-nav">
-          <a href="#home" className="inline-flex min-h-11 items-center text-lg font-black tracking-tight">
+          <Link href={isHome ? "#home" : "/"} className="inline-flex min-h-11 items-center text-lg font-black tracking-tight">
             RAZIM<span className="text-[var(--accent)]">.</span>
-          </a>
+          </Link>
           <div className="hidden items-center gap-5 lg:flex">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href;
+              const isActive = effectiveActive === link.href;
+              const href = isHome ? link.href : `/${link.href}`;
               return (
-                <a
+                <Link
                   key={link.href}
-                  href={link.href}
+                  href={href}
                   aria-current={isActive ? "location" : undefined}
                   className={`relative inline-flex min-h-11 items-center text-sm font-medium transition-colors duration-150 ${
                     isActive
@@ -71,7 +79,7 @@ export default function NavBar({ activeSection }: { activeSection?: string } = {
                       isActive ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
-                </a>
+                </Link>
               );
             })}
           </div>
@@ -80,6 +88,7 @@ export default function NavBar({ activeSection }: { activeSection?: string } = {
               href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackPortfolioEvent("resume_download", { location: "navbar" })}
               className="hidden min-h-11 items-center gap-1.5 px-2 text-sm text-[var(--muted)] transition-colors duration-150 hover:text-[var(--foreground)] lg:inline-flex"
             >
               <FileText size={16} aria-hidden="true" /> Résumé
@@ -88,6 +97,7 @@ export default function NavBar({ activeSection }: { activeSection?: string } = {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackPortfolioEvent("whatsapp_click", { location: "navbar" })}
               aria-label="Contact Razim on WhatsApp"
               className="grid h-11 w-11 place-items-center rounded-xl text-[var(--accent)] transition-colors duration-150 hover:bg-[var(--surface-hover)] active:scale-95"
             >
@@ -133,11 +143,12 @@ export default function NavBar({ activeSection }: { activeSection?: string } = {
             <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain px-5 pb-5">
               <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
                 {navLinks.map((link) => {
-                  const isActive = activeSection === link.href;
+                  const isActive = effectiveActive === link.href;
+                  const href = isHome ? link.href : `/${link.href}`;
                   return (
-                    <a
+                    <Link
                       key={link.href}
-                      href={link.href}
+                      href={href}
                       aria-current={isActive ? "location" : undefined}
                       onClick={() => setIsOpen(false)}
                       className={`flex min-h-12 items-center rounded-lg px-3 text-base font-semibold transition-colors duration-150 hover:bg-[var(--surface-hover)] ${
@@ -145,17 +156,20 @@ export default function NavBar({ activeSection }: { activeSection?: string } = {
                       }`}
                     >
                       {link.name}
-                    </a>
+                    </Link>
                   );
                 })}
-                <a href="#work" onClick={() => setIsOpen(false)} className="action-primary mt-3">
+                <Link href={isHome ? "#work" : "/#work"} onClick={() => setIsOpen(false)} className="action-primary mt-3">
                   Explore selected work
-                </a>
+                </Link>
                 <a
                   href={RESUME_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => {
+                    trackPortfolioEvent("resume_download", { location: "mobile_drawer" });
+                    setIsOpen(false);
+                  }}
                   className="action-secondary mt-2"
                 >
                   Download résumé PDF
