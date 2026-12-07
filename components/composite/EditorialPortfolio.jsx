@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { AnimatePresence, motion, MotionConfig, useInView, useReducedMotion } from 'motion/react';
 import {
   ArrowDown,
@@ -28,6 +29,8 @@ import NavBar from '@/components/NavBar';
 import SkillsGrid from '@/components/SkillsGrid';
 import { Disclosure } from '@/components/Disclosure';
 import { OlistArtifact } from '@/components/OlistArtifact';
+import { DirectMailArtifact } from '@/components/DirectMailArtifact';
+import { trackPortfolioEvent } from '@/lib/telemetry';
 import { AudienceToggle } from '@/components/composite/AudienceToggle';
 import { navigateToSection, setAudienceMode, useAudienceMode } from '@/lib/audience';
 import { USER_DATA } from '@/lib/data';
@@ -102,7 +105,13 @@ function Opening({ mode, reduced, onClientSwitch }) {
           <div className="opening-actions">
             {hiring ? (
               <>
-                <a className="action-primary" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="action-primary"
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackPortfolioEvent('resume_download', { location: 'hero' })}
+                >
                   <Download size={17} aria-hidden="true" /> Résumé PDF
                 </a>
                 <a className="editorial-link" href="#work">
@@ -162,14 +171,13 @@ function Opening({ mode, reduced, onClientSwitch }) {
 }
 
 const secondaryPipelines = {
-  'campaign-ops': ['6 Accounts', 'Python / Plotly', 'Cost Audit'],
   'liquidity-ai': ['Overdue AR', 'VIP / Risk Split', 'Human Sign-Off'],
   'local-rag': ['Internal PDFs', 'BM25 + Chroma', 'Offline Q&A'],
 };
 
 function SelectedWork({ reduced }) {
-  const featured = USER_DATA.projects.slice(0, 3);
-  const additional = USER_DATA.projects.slice(3);
+  const featured = USER_DATA.projects.slice(0, 4);
+  const additional = USER_DATA.projects.slice(4);
 
   return (
     <section id="work" tabIndex={-1} className="portfolio-section editorial-work" aria-labelledby="work-heading">
@@ -179,64 +187,90 @@ function SelectedWork({ reduced }) {
             Selected work<br /><span>&amp; verified systems.</span>
           </h2>
           <p className="section-description">
-            Live client websites, reconciled Power BI models, and operational automation tools. Each item links directly to its live deployment, source code, or verified engagement scope.
+            Interactive BI audits, live client portals, and applied automation systems. Open interactive case studies, inspect source repositories, or launch live sites directly.
           </p>
         </div>
 
         <div className="work-grid">
-          {featured.map(project => (
-            <article key={project.id} className="work-card">
-              <div className={`work-media ${project.id === 'olist-bi' ? 'is-interactive' : ''}`}>
-                {project.id === 'olist-bi' ? (
-                  <OlistArtifact />
-                ) : project.previewImage ? (
-                  <Image
-                    src={project.previewImage}
-                    alt={project.previewAlt || project.title}
-                    fill
-                    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
-                    className="object-cover object-top"
-                  />
-                ) : null}
-              </div>
-              <div className="work-meta">
-                <span className="work-kind">{project.kind}</span>
-                <span className="tabular-nums">{project.metric}</span>
-              </div>
-              <h3>{project.title}</h3>
-              <p>{project.description}</p>
-              <div className="work-tech">
-                {project.tech.slice(0, 4).map(item => (
-                  <span key={item}>{item}</span>
-                ))}
-              </div>
-              {project.problem && (
-                <Disclosure label="Problem, build & outcome" reduced={reduced} id={`case-${project.id}`}>
-                  <div className="work-case-notes">
-                    <p><strong>Problem:</strong> {project.problem}</p>
-                    <p><strong>Build:</strong> {project.solution}</p>
-                    <p><strong>Outcome:</strong> {project.impact}</p>
-                  </div>
-                </Disclosure>
-              )}
-              <div className="work-links">
-                {project.liveUrl && (
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="editorial-link">
-                    Visit live site <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
+          {featured.map(project => {
+            const isInteractiveSpecimen = project.id === 'olist-bi' || project.id === 'campaign-ops';
+            return (
+              <article key={project.id} className="work-card">
+                <div className={`work-media ${isInteractiveSpecimen ? 'is-interactive' : ''}`}>
+                  {project.id === 'olist-bi' ? (
+                    <OlistArtifact />
+                  ) : project.id === 'campaign-ops' ? (
+                    <DirectMailArtifact />
+                  ) : project.previewImage ? (
+                    <Image
+                      src={project.previewImage}
+                      alt={project.previewAlt || project.title}
+                      fill
+                      sizes="(max-width: 700px) 100vw, 584px"
+                      className="object-cover object-top"
+                    />
+                  ) : null}
+                </div>
+                <div className="work-meta">
+                  <span className="work-kind">{project.kind}</span>
+                  <span className="tabular-nums">{project.metric}</span>
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="work-tech">
+                  {project.tech.slice(0, 4).map(item => (
+                    <span key={item}>{item}</span>
+                  ))}
+                </div>
+                {project.problem && (
+                  <Disclosure label="Problem, build & outcome" reduced={reduced} id={`case-${project.id}`}>
+                    <div className="work-case-notes">
+                      <p><strong>Problem:</strong> {project.problem}</p>
+                      <p><strong>Build:</strong> {project.solution}</p>
+                      <p><strong>Outcome:</strong> {project.impact}</p>
+                    </div>
+                  </Disclosure>
                 )}
-                {project.repoUrl && (
-                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="editorial-link">
-                    <Github size={15} aria-hidden="true" /> View repository <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
+                <div className="work-links">
+                  {project.caseStudyHref && (
+                    <Link
+                      href={project.caseStudyHref}
+                      className="editorial-link"
+                      onClick={() => trackPortfolioEvent('case_study_open', { slug: project.id })}
+                    >
+                      Open case study <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                  )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="editorial-link"
+                      onClick={() => trackPortfolioEvent('external_project_open', { id: project.id, target: 'live' })}
+                    >
+                      Visit live site <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="editorial-link"
+                      onClick={() => trackPortfolioEvent('external_project_open', { id: project.id, target: 'repo' })}
+                    >
+                      <Github size={15} aria-hidden="true" /> View repository <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         <div className="work-secondary">
-          <h3 className="work-secondary-title">Additional commercial analytics &amp; applied AI prototypes</h3>
+          <h3 className="work-secondary-title">Additional applied AI &amp; workflow prototypes</h3>
           <div className="work-secondary-list">
             {additional.map(project => (
               <article key={project.id} className="work-secondary-item">
@@ -271,13 +305,15 @@ function SelectedWork({ reduced }) {
                   </Disclosure>
                 )}
                 <div className="work-links">
-                  {project.id === 'campaign-ops' ? (
-                    <span className="scope-terms">Confidential UAE agency work · details available in interview</span>
-                  ) : (
-                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="editorial-link">
-                      Walkthrough on LinkedIn <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
-                  )}
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="editorial-link"
+                    onClick={() => trackPortfolioEvent('external_project_open', { id: project.id, target: 'linkedin' })}
+                  >
+                    Walkthrough on LinkedIn <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
                 </div>
               </article>
             ))}
@@ -597,7 +633,12 @@ function Contact({ mode, onOpenMessage }) {
           </p>
         </div>
         <div className="editorial-contact-links">
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackPortfolioEvent('whatsapp_click', { location: 'footer' })}
+          >
             <span>Let’s talk<small>WhatsApp · {USER_DATA.contact.phone}</small></span>
             <ArrowUpRight size={28} aria-hidden="true" />
           </a>

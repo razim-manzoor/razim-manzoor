@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Check, Copy, Loader2, Mail, MessageCircle, Send, X } from 'lucide-react';
 import { WHATSAPP_URL } from '@/lib/contact';
 import { USER_DATA } from '@/lib/data';
+import { trackPortfolioEvent } from '@/lib/telemetry';
 
 const ease = [0.16, 1, 0.3, 1];
 const FOCUSABLE_SELECTOR =
@@ -137,6 +138,7 @@ export function QuickMessageModal({
       }
 
       setStatus('success');
+      trackPortfolioEvent('quick_message_sent', { source: initialSource });
     } catch {
       setErrorMessage('Network connection error. Please try WhatsApp or your local email app.');
       setStatus('error');

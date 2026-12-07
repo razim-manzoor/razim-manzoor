@@ -9,6 +9,7 @@ import { estimateAutomation } from "@/lib/estimate";
 import { projectSelectionEvent } from "@/lib/project-planner";
 import { spatialSpring } from "@/lib/motion";
 import { Disclosure } from "@/components/Disclosure";
+import { trackPortfolioEvent } from "@/lib/telemetry";
 import type { Dispatch, SetStateAction } from "react";
 
 const ease: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -141,6 +142,7 @@ export function TurnkeyStudio({ selected, setSelected }: { selected: string[]; s
         return;
       }
       setSubmitStatus("success");
+      trackPortfolioEvent("brief_submitted", { servicesCount: chosen.length });
     } catch {
       setSubmitError("Network connection error. Please use WhatsApp or your local email app.");
       setSubmitStatus("error");
@@ -191,7 +193,10 @@ export function TurnkeyStudio({ selected, setSelected }: { selected: string[]; s
                   type="button"
                   aria-pressed={isActive}
                   aria-controls={`tool-${tab.id}`}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    trackPortfolioEvent("studio_tab", { tab: tab.id });
+                  }}
                   className={`relative min-h-12 rounded-lg px-4 text-sm font-semibold transition-colors ${
                     isActive ? "text-[var(--on-primary)]" : "bg-[var(--surface-hover)] text-[var(--muted)] hover:text-[var(--foreground)]"
                   }`}

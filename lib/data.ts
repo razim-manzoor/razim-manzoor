@@ -8,6 +8,7 @@ export interface ProjectItem {
   link: string;
   liveUrl?: string;
   repoUrl?: string;
+  caseStudyHref?: string;
   previewImage?: string;
   previewAlt?: string;
   description: string;
@@ -227,6 +228,7 @@ export const USER_DATA: UserData = {
       tech: ["Power BI", "DAX", "Power Query", "DuckDB", "SQL", "PBIP / TMDL"],
       link: "https://github.com/razim-manzoor/gcc-omnichannel-retail-control-tower",
       repoUrl: "https://github.com/razim-manzoor/gcc-omnichannel-retail-control-tower",
+      caseStudyHref: "/work/olist-delivery-bi",
       description:
         "10-table Power BI star schema analyzing 99,441 marketplace orders (83,696 eligible delivered Jan 2017 to Jun 2018), backed by DuckDB/SQL prep and 102 DAX-vs-SQL validation checks.",
       caseStudy:
@@ -237,6 +239,26 @@ export const USER_DATA: UserData = {
         "Prepared clean dimensional tables in DuckDB and SQL, authored reusable DAX measures in Power BI, and ran 102 automated DAX-vs-SQL parity checks across 13 filter contexts.",
       impact:
         "Delivered a verified, drillthrough-enabled Power BI decision report tracing late deliveries (7.1% missed SLA) and low review contrast (64.2% late vs 9.5% on time) with zero metric drift.",
+    },
+    {
+      id: "campaign-ops",
+      title: "Direct-Mail P/L Audit & Response Analytics",
+      kind: "Anonymized Client Case",
+      metric: "50/50 Audit Checks · 16,637 Rows",
+      serviceTrack: "Commercial Audit & Python Analytics",
+      tech: ["Python", "Pandas", "Plotly", "Financial Audit", "Cohort Analysis"],
+      link: "/work/direct-mail-audit",
+      caseStudyHref: "/work/direct-mail-audit",
+      description:
+        "Audited 16,637 × 166 direct-mail portfolio records across 8,297 active drops, isolating 528 scheduled future drops (-$128.3k committed) to reveal true 10.9% matured ROI and 50/50 reconciled checks.",
+      caseStudy:
+        "Built a deterministic Python audit suite with SHA-256 dataset provenance, isolating 13 sentinel dates and 528 unmatured future drops while verifying 50/50 financial identity checks and break-even response hurdles.",
+      problem:
+        "Blending scheduled Q4 drops with zero arrived orders into realized spend distorted campaign ROI (8.8% vs 10.9%) and risked halting profitable catalogs prematurely.",
+      solution:
+        "Segregated matured vs. future cohorts, ran 50 automated accounting/rollup checks across 6 dimensions, modeled Fixed (70.1%) vs. Variable (29.9%) cost anatomy, and benchmarked House File (66.4%) vs. Rental List (60.6%) hurdle beat rates.",
+      impact:
+        "Delivered an auditable financial scoreboard with zero rounding drift across $7.37M net sales, isolating channel handling economics, refund leakage, and lifetime reorder recovery across 6 accounts.",
     },
     {
       id: "wideworld8",
@@ -282,25 +304,6 @@ export const USER_DATA: UserData = {
         "Separated copy into Sanity CMS schemas with safe fallback rendering and structured separate inquiry/CV attachment pipelines directly to the operations desk.",
       impact:
         "Live multilingual platform empowering non-technical staff to publish tour packages and job openings independently while routing verified client and candidate dossiers.",
-    },
-    {
-      id: "campaign-ops",
-      title: "Campaign Operations & Direct-Mail Analytics",
-      kind: "Anonymized Client Case",
-      metric: "16,637 Records · 6 Dubai Accounts",
-      serviceTrack: "Commercial Reconciliation & Analytics",
-      tech: ["Python", "Pandas", "Plotly", "UiPath RPA", "Excel"],
-      link: "https://www.linkedin.com/in/razim-manzoor",
-      description:
-        "Commercial engagement for a Dubai direct-marketing agency combining 6-account invoice reconciliation with interactive Python/Plotly campaign driver analysis.",
-      caseStudy:
-        "Audited supplier pass-through charges across six client accounts, explored 16,637 historical response records in Python/Plotly, and scoped UiPath RPA validation checks.",
-      problem:
-        "Unallocated vendor expenses caused margin leakage across client billing cycles, while campaign teams lacked interactive visibility into response drivers.",
-      solution:
-        "Produced reconciled account schedules flagging missing cost allocations, built an interactive Plotly HTML explorer, and designed human-in-the-loop RPA checks.",
-      impact:
-        "Surfaced billing variances prior to client sign-off and gave campaign planners clear visibility into audience and channel response patterns.",
     },
     {
       id: "liquidity-ai",
