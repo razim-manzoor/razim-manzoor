@@ -111,6 +111,22 @@ typography:
     fontWeight: 550
     lineHeight: 1.25
     letterSpacing: "-0.03em"
+  editorial-work-title:
+    fontSize: "20px"
+    fontWeight: 550
+    lineHeight: 1.25
+  editorial-body-medium:
+    fontSize: "17px"
+    lineHeight: 1.7
+  editorial-body-compact:
+    fontSize: "15px"
+    lineHeight: 1.75
+  editorial-caption-compact:
+    fontSize: "12px"
+    lineHeight: 1.5
+  editorial-section-title-mobile:
+    fontSize: "36px"
+    lineHeight: 1.06
   editorial-contact-heading:
     fontSize: "clamp(40px,5vw,68px)"
     fontWeight: 500
@@ -252,11 +268,9 @@ The scene roles and their dark assignments are preserved for retained portrait f
 
 ## Typography
 
-Display and body use Geist through `next/font` in `app/layout.tsx`; Geist Mono is retained for numerical/code contexts. The current name, section titles, proposition, service headings and contact close use the editorial roles in frontmatter. Inherited display/headline/title/hero-statement/footer-signature and scene roles remain documented primitives for retained components, not the current opening hierarchy. Numerical outputs use tabular figures.
+Display and body use Geist through Next.js font optimization (`next/font/google` in [app/layout.tsx](app/layout.tsx)); Geist Mono is retained for numerical/data contexts. The current name, section titles, proposition, work headings, service headings, and contact close use the editorial roles in frontmatter. Numerical outputs use tabular figures (`tabular-nums`).
 
-Both existing font variables are defined on the root HTML element so Tailwind's root theme resolves them before inherited typography is applied; the body retains antialiasing. Main browser inspection now resolves Geist rather than the system fallback. This scope correction preserves the documented families, type roles and specimens; it introduces no font or token change.
-
-At 1100px and below the editorial name uses `clamp(54px,7.2vw,78px)`. At 700px and below it uses `clamp(42px,11.8vw,74px)`, line-height 1.03 and a two-line name without the accent dot. The phone proposition is 30px, section titles 36px, service titles 20px and contact heading 44px. Opening body copy is 17px with a 48ch limit, becoming 15px on phones; section copy is bounded to 54ch. Scope copy uses 14px/1.75 with a 70ch limit, and supporting dates/location/captions use 11–14px according to context. These are observed component adaptations, not a replacement universal type scale.
+Both font variables (`--font-geist-sans`, `--font-geist-mono`) attach to `html`, with body antialiasing enabled. Minimum body/caption size on phones and tablets is `12px` (`.editorial-location`, portrait `figcaption`, colophon, and work metadata). Paragraph prose uses `text-wrap: pretty` and headings use `text-wrap: balance`.
 
 **The One Family Rule.** Preserve Geist for the implemented identity; create hierarchy through size, weight, line length and whitespace.
 
