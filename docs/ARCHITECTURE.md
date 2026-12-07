@@ -4,15 +4,12 @@ Source reference checked 2026-12-07. The editorial portfolio defaults to `"recru
 
 ## Runtime
 
-Next.js App Router renders `/` (`force-dynamic` via `searchParams`) plus metadata/image routes (`/icon`, `/opengraph-image`, `/robots.txt`, `/sitemap.xml`) and `/api/contact`. `app/layout.tsx` attaches Geist Sans/Mono font CSS variables on `html`, configures `ThemeProvider`, and loads `globals.css` -> `editorial.css`. `app/page.tsx` resolves `initialMode` (`recruiter` default, `client`, or `all`) and renders `AudiencePageLayout` -> `EditorialPortfolio.jsx`.
+Next.js App Router renders `/` (`force-dynamic` via `searchParams`), statically generated deep-dive case studies (`/work/direct-mail-audit`, `/work/olist-delivery-bi`), metadata/image routes (`/icon`, `/opengraph-image`, `/robots.txt`, `/sitemap.xml`), and `/api/contact`. `app/layout.tsx` attaches Geist Sans/Mono font CSS variables on `html`, configures `ThemeProvider`, mounts `@vercel/analytics` + `@vercel/speed-insights`, and loads `globals.css` -> `editorial.css`. `app/page.tsx` resolves `initialMode` (`recruiter` default, `client`, or `all`) and renders `AudiencePageLayout` -> `EditorialPortfolio.jsx`.
 
 ```text
-RootLayout → ThemeProvider
+RootLayout → ThemeProvider + Analytics + SpeedInsights
 Home(searchParams) → AudiencePageLayout(initialMode) → EditorialPortfolio
-EditorialPortfolio → NavBar + Opening + AudienceBar (AudienceToggle)
-                   → SelectedWork (OlistArtifact + live site screenshots + AI/commercial rows)
-                   → ServiceIndex / Hiring (mounted under [hidden])
-                   → Delivery → TurnkeyStudio (mounted) → SkillsGrid → Contact + QuickMessageModal
+CaseStudyPage(/work/[slug]) → CaseStudyView → SpecimenPlate + Audit/Schema Tables
 ```
 
 ## Source ownership
@@ -28,11 +25,10 @@ EditorialPortfolio → NavBar + Opening + AudienceBar (AudienceToggle)
 | `lib/contact.ts`, `lib/contact-payload.ts`, `app/api/contact/route.ts` | Résumé path, WhatsApp/email URL builders, payload sanitization/HTML escaping, and Resend transactional inquiry API. |
 | `lib/estimate.ts` | Pure time-value arithmetic covered by `tests/estimate.test.mjs`. |
 | `components/composite/EditorialPortfolio.jsx` | Opening, SelectedWork (case-note disclosures + secondary schematics), ServiceIndex, Hiring, Delivery, Contact, audience switching, IntersectionObserver nav tracking, keyboard/reduced-motion state, and brief selection state. |
-| `components/OlistArtifact.tsx` | Interactive `16:10` BI plate with `Overview`, `Reviews`, and `Model` tabs matching `olist/evidence/*.csv` (`7.1%` late SLA, `19.9d` Transit P90, `64.2% vs 9.5%` low reviews, `71.9%` pre-delivery, `102/102` DAX-vs-SQL checks). |
-| `components/Disclosure.tsx` | Shared accessible disclosure using CSS `grid-template-rows: 0fr -> 1fr`, opacity transition, and `inert` collapsed content. |
-| `components/composite/TurnkeyStudio.tsx` | Direct project note first (`briefOpen = false` default), optional scoping disclosures, copy/Resend/WhatsApp/mailto paths, and 2-column time-value estimator. |
-| `components/composite/QuickMessageModal.jsx` | Accessible dialog with focus trap, trigger focus restoration, Cancel button, inline contact check, and Resend/WhatsApp/copy fallbacks. |
-| `components/NavBar.tsx`, `ThemeToggle.tsx`, `SkillsGrid.tsx` | Responsive navigation drawer with scroll-tracked active link (`Escape` + focus return), spring-animated theme switch, and shared toolkit disclosure. |
+| `components/SpecimenPlate.tsx`, `OlistArtifact.tsx`, `DirectMailArtifact.tsx` | Shared interactive `16:10` tabbed specimen plate and dataset configs (`Overview / Reviews / Model` for Olist BI; `Cohorts / Hurdles / Audit` for anonymized Direct-Mail P/L Audit). |
+| `lib/case-studies.ts`, `components/CaseStudyView.tsx`, `app/work/[slug]/page.tsx` | Statically generated case-study routes (`/work/direct-mail-audit`, `/work/olist-delivery-bi`) with verified breakdowns, star-schema summary, anonymized LTV ledger (`Account A–F`), and audit scorecards. |
+| `lib/telemetry.ts`, `components/Disclosure.tsx` | Best-effort `@vercel/analytics` event tracking wrapper (`trackPortfolioEvent`) and shared CSS grid `Disclosure` (`0fr -> 1fr`, `inert` collapsed panel). |
+| `components/NavBar.tsx`, `ThemeToggle.tsx`, `SkillsGrid.tsx` | Pathname-aware navigation drawer (`/` vs `/work/[slug]` anchors, scroll-tracked active state), spring-animated theme switch, and shared toolkit disclosure. |
 
 ## State and event boundaries
 
