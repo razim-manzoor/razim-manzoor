@@ -1,9 +1,15 @@
 export interface ProjectItem {
+  id: string;
   title: string;
+  kind: "BI & SQL Case Study" | "Live Website" | "Anonymized Client Case" | "Applied AI Prototype";
   metric: string;
   serviceTrack: string;
   tech: string[];
   link: string;
+  liveUrl?: string;
+  repoUrl?: string;
+  previewImage?: string;
+  previewAlt?: string;
   description: string;
   caseStudy: string;
   problem: string;
@@ -90,7 +96,7 @@ export const USER_DATA: UserData = {
   recruiterSnapshot: [
     { label: "Location & availability", value: "Dubai, UAE · Visit Visa · Immediate Joiner" },
     { label: "Target roles", value: "Business Analysis, Business Intelligence (Power BI), Commercial & Operations Coordination" },
-    { label: "Qualifications", value: "MBA in Data Science & Analytics · B.Com in Computer Applications" },
+    { label: "Qualifications", value: "MBA in Data Science & Analytics · B.Com in Computer\u00A0Applications" },
     { label: "Working arrangements", value: "Full-time roles and contract projects; on-site or hybrid in UAE" },
   ],
   hiringSignals: [
@@ -213,42 +219,75 @@ export const USER_DATA: UserData = {
   ],
   projects: [
     {
+      id: "olist-bi",
       title: "Olist Marketplace Delivery & Customer Experience BI",
+      kind: "BI & SQL Case Study",
       metric: "99,441 Orders · 102 Parity Checks",
       serviceTrack: "Business Intelligence & Data Modeling",
       tech: ["Power BI", "DAX", "Power Query", "DuckDB", "SQL", "PBIP / TMDL"],
       link: "https://github.com/razim-manzoor/gcc-omnichannel-retail-control-tower",
+      repoUrl: "https://github.com/razim-manzoor/gcc-omnichannel-retail-control-tower",
       description:
-        "End-to-end 10-table Power BI star schema analyzing 99,441 marketplace orders and 112,650 line items, backed by DuckDB/SQL preparation and automated DAX-vs-SQL validation.",
+        "10-table Power BI star schema analyzing 99,441 marketplace orders (83,696 eligible delivered Jan 2017 to Jun 2018), backed by DuckDB/SQL prep and 102 DAX-vs-SQL validation checks.",
       caseStudy:
-        "Modeled raw relational marketplace exports into a 10-table star schema (.pbip/TMDL) with 30 DAX measures and a 3-page drillthrough report isolating delivery SLA bottlenecks and seller delays.",
+        "Modeled raw relational marketplace exports into a 10-table star schema (.pbip/TMDL) with 30 DAX measures and a 3-page drillthrough report isolating delivery SLA bottlenecks (19.9d Transit P90) and pre-delivery review timing.",
       problem:
         "Multi-table operational exports often produce inconsistent KPI totals across filter contexts when transformation logic differs between SQL pipelines and BI measures.",
       solution:
         "Prepared clean dimensional tables in DuckDB and SQL, authored reusable DAX measures in Power BI, and ran 102 automated DAX-vs-SQL parity checks across 13 filter contexts.",
       impact:
-        "Delivered a verified, drillthrough-enabled Power BI decision report tracing late deliveries across regions, sellers, and product categories with zero metric drift.",
+        "Delivered a verified, drillthrough-enabled Power BI decision report tracing late deliveries (7.1% missed SLA) and low review contrast (64.2% late vs 9.5% on time) with zero metric drift.",
     },
     {
-      title: "Client Eligibility & Lead Intake Portal",
-      metric: "5-Step Flow · GA4 & UTM",
-      serviceTrack: "Commercial Client Delivery & Lead Ops",
+      id: "wideworld8",
+      title: "Wide World 8: Client Eligibility & Lead Intake Portal",
+      kind: "Live Website",
+      metric: "Live Portal · 5-Step Assessment",
+      serviceTrack: "Commercial Web Delivery & Lead Ops",
       tech: ["Next.js 16", "React 19", "TypeScript", "Google Analytics 4", "Resend API"],
-      link: "https://www.linkedin.com/in/razim-manzoor",
+      link: "https://wideworld8.com",
+      liveUrl: "https://wideworld8.com",
+      previewImage: "/work/wideworld8.webp",
+      previewAlt: "Wide World 8 global immigration and lead intake live website homepage",
       description:
-        "Production commercial portal featuring a 5-step eligibility assessment that assigns reference tracking codes, captures UTM attribution, and routes qualified inquiries.",
+        "Production commercial portal for a Dubai advisory firm featuring a 5-step eligibility assessment that assigns reference tracking codes, captures UTM attribution, and routes qualified leads.",
       caseStudy:
-        "Built structured intake routing, conversion event tracking in GA4, and configuration-driven updates so non-technical advisors can maintain portal options without engineering help.",
+        "Built structured intake routing, conversion event tracking in GA4, Meta Pixel hooks, and zero-code config files so non-technical staff manage pathways without engineering help.",
       problem:
         "Service advisors lose time qualifying unvetted inquiries over chat when prospect eligibility criteria and campaign sources are not captured upfront.",
       solution:
-        "Replaced free-form contact boxes with a guided 5-step eligibility workflow, structured lead summaries via Resend, and automated GA4 conversion tracking.",
+        "Replaced free-form contact boxes with a guided 5-step eligibility workflow, structured lead dossiers via Resend, and automated GA4 conversion tracking.",
       impact:
-        "Delivered a live lead-qualification funnel with transparent source attribution and consistent advisor routing from first click to consultation.",
+        "Delivered a live production lead-qualification funnel with transparent UTM campaign attribution and consistent advisor routing from first click to consultation.",
     },
     {
+      id: "deorganica",
+      title: "De Organica: Bilingual Travel & Recruitment Platform",
+      kind: "Live Website",
+      metric: "Live Site · EN / HY Bilingual CMS",
+      serviceTrack: "Full-Stack Platform & CMS Workflows",
+      tech: ["Next.js 15", "TypeScript", "Sanity CMS", "Tailwind CSS", "Resend API"],
+      link: "https://deorganica.am",
+      liveUrl: "https://deorganica.am",
+      repoUrl: "https://github.com/razim-manzoor/De-Organica",
+      previewImage: "/work/deorganica.webp",
+      previewAlt: "De Organica bilingual travel and recruitment live website homepage",
+      description:
+        "Production commercial platform for an Armenia travel and recruitment firm, pairing an English and Armenian bilingual storefront with Sanity CMS control and CV/inquiry routing.",
+      caseStudy:
+        "Delivered an embedded Sanity Studio managing 36 bilingual documents with typed fallback data, a tri-modal concierge drawer (Travel, Candidate, Employer), and multipart Resend email dispatch.",
+      problem:
+        "Operations teams running two distinct verticals (inbound tourism and international staffing) needed one maintainable bilingual portal without developer intervention for updates.",
+      solution:
+        "Separated copy into Sanity CMS schemas with safe fallback rendering and structured separate inquiry/CV attachment pipelines directly to the operations desk.",
+      impact:
+        "Live multilingual platform empowering non-technical staff to publish tour packages and job openings independently while routing verified client and candidate dossiers.",
+    },
+    {
+      id: "campaign-ops",
       title: "Campaign Operations & Direct-Mail Analytics",
-      metric: "16,637 Records · 6 Accounts",
+      kind: "Anonymized Client Case",
+      metric: "16,637 Records · 6 Dubai Accounts",
       serviceTrack: "Commercial Reconciliation & Analytics",
       tech: ["Python", "Pandas", "Plotly", "UiPath RPA", "Excel"],
       link: "https://www.linkedin.com/in/razim-manzoor",
@@ -264,7 +303,9 @@ export const USER_DATA: UserData = {
         "Surfaced billing variances prior to client sign-off and gave campaign planners clear visibility into audience and channel response patterns.",
     },
     {
+      id: "liquidity-ai",
       title: "LiquidityAI: Accounts Receivable Triage Prototype",
+      kind: "Applied AI Prototype",
       metric: "Human-in-the-Loop AR Queue",
       serviceTrack: "Financial Workflows & Python Automation",
       tech: ["Python", "Pandas", "Streamlit", "SQLite", "REST APIs"],
@@ -281,7 +322,9 @@ export const USER_DATA: UserData = {
         "Demonstrates practical human-in-the-loop financial workflow control balancing collections cadence with account sensitivity.",
     },
     {
+      id: "local-rag",
       title: "Local RAG: Private Document Search Assistant",
+      kind: "Applied AI Prototype",
       metric: "100% Local / Offline Q&A",
       serviceTrack: "Applied AI & Knowledge Retrieval",
       tech: ["Ollama", "DeepSeek", "ChromaDB", "BM25 Hybrid Search", "Python"],

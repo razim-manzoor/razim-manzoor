@@ -8,13 +8,13 @@ import { RESUME_URL, WHATSAPP_URL } from "@/lib/contact";
 import { snappySpring, spatialSpring } from "@/lib/motion";
 
 const navLinks = [
-  { name: "Services", href: "#services" },
-  { name: "Approach", href: "#pipeline" },
+  { name: "Work", href: "#work" },
   { name: "Background", href: "#dossier" },
+  { name: "Services", href: "#services" },
   { name: "Contact", href: "#contact" },
 ];
 
-export default function NavBar() {
+export default function NavBar({ activeSection }: { activeSection?: string } = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -51,15 +51,29 @@ export default function NavBar() {
             RAZIM<span className="text-[var(--accent)]">.</span>
           </a>
           <div className="hidden items-center gap-5 lg:flex">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--muted)] transition-colors duration-150 hover:text-[var(--foreground)]"
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative inline-flex min-h-11 items-center text-sm font-medium transition-colors duration-150 ${
+                    isActive
+                      ? "text-[var(--foreground)]"
+                      : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                  }`}
+                >
+                  {link.name}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 bottom-2 h-[2px] origin-left bg-[var(--accent)] transition-transform duration-200 ${
+                      isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </a>
+              );
+            })}
           </div>
           <div className="flex items-center gap-2">
             <a
@@ -118,18 +132,24 @@ export default function NavBar() {
           >
             <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain px-5 pb-5">
               <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className="flex min-h-12 items-center rounded-lg px-3 text-base font-semibold transition-colors duration-150 hover:bg-[var(--surface-hover)]"
-                  >
-                    {link.name}
-                  </a>
-                ))}
-                <a href="#studio" onClick={() => setIsOpen(false)} className="action-primary mt-3">
-                  Plan a project
+                {navLinks.map((link) => {
+                  const isActive = activeSection === link.href;
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      aria-current={isActive ? "location" : undefined}
+                      onClick={() => setIsOpen(false)}
+                      className={`flex min-h-12 items-center rounded-lg px-3 text-base font-semibold transition-colors duration-150 hover:bg-[var(--surface-hover)] ${
+                        isActive ? "text-[var(--accent)]" : ""
+                      }`}
+                    >
+                      {link.name}
+                    </a>
+                  );
+                })}
+                <a href="#work" onClick={() => setIsOpen(false)} className="action-primary mt-3">
+                  Explore selected work
                 </a>
                 <a
                   href={RESUME_URL}

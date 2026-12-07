@@ -10,7 +10,7 @@ function modeForUrl(url: URL): AudienceMode {
   if (requested === "all") return "all";
   if (["#services", "#studio"].includes(url.hash)) return "client";
   if (url.hash === "#dossier") return "recruiter";
-  return requested === "recruiter" ? "recruiter" : "client";
+  return requested === "client" ? "client" : "recruiter";
 }
 
 function subscribe(onChange: () => void) {
@@ -24,7 +24,7 @@ function subscribe(onChange: () => void) {
   };
 }
 
-export function useAudienceMode(initialMode: AudienceMode = "client") {
+export function useAudienceMode(initialMode: AudienceMode = "recruiter") {
   return useSyncExternalStore(subscribe, () => modeForUrl(new URL(window.location.href)), () => initialMode);
 }
 

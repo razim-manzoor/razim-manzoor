@@ -2,6 +2,6 @@ import { AudiencePageLayout } from "@/components/composite/AudiencePageLayout";
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const { view } = await searchParams;
-  const initialMode = view === "recruiter" ? "recruiter" : view === "all" ? "all" : "client";
+  const initialMode = view === "client" ? "client" : view === "all" ? "all" : "recruiter";
   return <AudiencePageLayout initialMode={initialMode} />;
 }
