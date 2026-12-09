@@ -1,35 +1,27 @@
 # Application architecture
 
-Source reference checked 2026-12-07. The editorial portfolio defaults to `"recruiter"` (`For hiring teams`) when `?view=` is omitted so Dubai hiring managers landing from the résumé see availability, **Selected Work**, and career experience immediately, while `?view=client` and `?view=all` remain full-featured routes.
+Source reference checked 2026-12-09. Multi-route App Router composition separating the focused `/` portfolio & Dubai hiring showcase from dedicated `/services` consulting and `/work/[slug]` deep-dive case studies.
 
 ## Runtime
 
-Next.js App Router renders `/` (`force-dynamic` via `searchParams`), statically generated deep-dive case studies (`/work/direct-mail-audit`, `/work/olist-delivery-bi`), metadata/image routes (`/icon`, `/opengraph-image`, `/robots.txt`, `/sitemap.xml`), and `/api/contact`. `app/layout.tsx` attaches Geist Sans/Mono font CSS variables on `html`, configures `ThemeProvider`, mounts `@vercel/analytics` + `@vercel/speed-insights`, and loads `globals.css` -> `editorial.css`. `app/page.tsx` resolves `initialMode` (`recruiter` default, `client`, or `all`) and renders `AudiencePageLayout` -> `EditorialPortfolio.jsx`.
-
 ```text
-RootLayout → ThemeProvider + Analytics + SpeedInsights
-Home(searchParams) → AudiencePageLayout(initialMode) → EditorialPortfolio
-CaseStudyPage(/work/[slug]) → CaseStudyView → SpecimenPlate + Audit/Schema Tables
+RootLayout → ThemeProvider (+ Analytics & SpeedInsights when VERCEL === "1")
+/          → EditorialPortfolio (Opening → SelectedWork → Hiring → SkillsGrid → ContactFooter)
+/services  → ServicesPageView (ServiceCatalog + TurnkeyStudio + ContactFooter)
+/work/[slug] → CaseStudyView (/work/direct-mail-audit, /work/olist-delivery-bi)
 ```
+
+Legacy `/?view=client` requests on `app/page.tsx` redirect cleanly to `/services`. Metadata and backend routes cover `/api/contact`, `/icon`, `/opengraph-image`, `/robots.txt`, and `/sitemap.xml`.
 
 ## Source ownership
 
 | File | Responsibility |
 | --- | --- |
-| `app/globals.css` | Semantic light/dark CSS variables, base focus/accessibility rules, layout shell (`.site-wrap`, `.site-header`, `.audience-bar`, `.audience-toggle`), and tactile button primitives. |
-| `app/editorial.css` | Editorial namespace, GPU-safe `.disclosure-grid`, `.work-grid` (`16:10` visual showcase), ruled service/career layouts, planner grid (`.planner-layout`), responsive breakpoints, and reduced-motion rules. |
-| `lib/data.ts` | Personal identity, Dubai availability, career timeline, education, certifications, and verified `projects` (Olist BI, Wide World 8, De Organica, Dubai campaign reconciliation, LiquidityAI, Local RAG). |
-| `lib/services.ts` | Five business needs, fourteen stable service scopes, handover guarantees, and sprint definitions with Lucide icon mappings. |
-| `lib/audience.ts` | URL-derived audience state (`recruiter` default, `client`, `all`), history updates, and section navigation helpers. |
-| `lib/project-planner.ts` | Browser custom event connecting service row selections to the mounted planner. |
-| `lib/contact.ts`, `lib/contact-payload.ts`, `app/api/contact/route.ts` | Résumé path, WhatsApp/email URL builders, payload sanitization/HTML escaping, and Resend transactional inquiry API. |
-| `lib/estimate.ts` | Pure time-value arithmetic covered by `tests/estimate.test.mjs`. |
-| `components/composite/EditorialPortfolio.jsx` | Opening, SelectedWork (case-note disclosures + secondary schematics), ServiceIndex, Hiring, Delivery, Contact, audience switching, IntersectionObserver nav tracking, keyboard/reduced-motion state, and brief selection state. |
-| `components/SpecimenPlate.tsx`, `OlistArtifact.tsx`, `DirectMailArtifact.tsx` | Shared interactive `16:10` tabbed specimen plate and dataset configs (`Overview / Reviews / Model` for Olist BI; `Cohorts / Hurdles / Audit` for anonymized Direct-Mail P/L Audit). |
-| `lib/case-studies.ts`, `components/CaseStudyView.tsx`, `app/work/[slug]/page.tsx` | Statically generated case-study routes (`/work/direct-mail-audit`, `/work/olist-delivery-bi`) with verified breakdowns, star-schema summary, anonymized LTV ledger (`Account A–F`), and audit scorecards. |
-| `lib/telemetry.ts`, `components/Disclosure.tsx` | Best-effort `@vercel/analytics` event tracking wrapper (`trackPortfolioEvent`) and shared CSS grid `Disclosure` (`0fr -> 1fr`, `inert` collapsed panel). |
-| `components/NavBar.tsx`, `ThemeToggle.tsx`, `SkillsGrid.tsx` | Pathname-aware navigation drawer (`/` vs `/work/[slug]` anchors, scroll-tracked active state), spring-animated theme switch, and shared toolkit disclosure. |
-
-## State and event boundaries
-
-`useAudienceMode(initialMode)` subscribes via `useSyncExternalStore` to `popstate`, `hashchange`, and `portfolio:navigate`. `view=all` overrides anchors; otherwise `#services` / `#studio` resolve to `client` and `#dossier` resolves to `recruiter`; missing/unknown queries default to `recruiter`. Both audience regions and `#studio` stay mounted under `[hidden]` so unsent notes, checked services, and calculator inputs survive mode and theme switches.
+| `app/globals.css`, `app/editorial.css` | Emerald/Geist light & dark CSS variables, base focus/touch accessibility, minimal editorial section layouts, `.work-grid` (`2 × 2`), GPU `.disclosure-grid`, and `prefers-reduced-motion` rules. |
+| `components/composite/EditorialPortfolio.jsx` | Simplified 4-section `/` homepage: `Opening`, `SelectedWork` (`2 × 2` visual grid + 2 AI prototype cards), `Hiring` (`Experience`, `Education`, `Certificates`), and `IntersectionObserver` scroll-tracked active nav. |
+| `components/ServicesPageView.tsx`, `app/services/page.tsx` | Dedicated `/services` client portal routing interactive scope selections into `TurnkeyStudio`. |
+| `components/SpecimenPlate.tsx`, `OlistArtifact.tsx`, `DirectMailArtifact.tsx` | Shared interactive `16:10` tabbed specimen plate and verified dataset views (`Olist BI`, anonymized `Direct-Mail Audit`). |
+| `lib/case-studies.ts`, `components/CaseStudyView.tsx`, `app/work/[slug]/page.tsx` | SSG case-study pages (`/work/direct-mail-audit`, `/work/olist-delivery-bi`) with verified breakdowns, star-schema summary, anonymized `Account A–F` LTV table, and audit scorecards. |
+| `components/ContactFooter.tsx`, `QuickMessageModal.jsx`, `TurnkeyStudio.tsx` | Shared deep-green footer CTA + accessible focus-trapped contact modal + consulting brief & ROI estimator. |
+| `components/NavBar.tsx`, `ThemeToggle.tsx`, `SkillsGrid.tsx`, `Disclosure.tsx` | Minimal pathname-aware top navigation (`/`, `/services`, `/work/*`), accessible theme switch, collapsible `Tools & stack`, and GPU grid disclosure (`inert` when closed). |
+| `lib/data.ts`, `lib/services.ts`, `lib/contact.ts`, `lib/contact-payload.ts`, `lib/estimate.ts`, `lib/telemetry.ts` | Verified portfolio records, consulting service catalogue, Resend payload sanitization, automation time-value model, and best-effort Vercel event tracking. |
