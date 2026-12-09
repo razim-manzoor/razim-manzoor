@@ -26,10 +26,10 @@ export default function SkillsGrid() {
           >
             <div>
               <h2 className="text-2xl font-semibold tracking-tight transition-colors group-hover:text-[var(--accent)]">
-                The toolkit behind the work.
+                Tools &amp; stack
               </h2>
               <p className="mt-2 text-sm text-[var(--muted)]">
-                Development, AI, data, and business analysis. Explore the tools and methods.
+                BI, analytics, practical AI, and web engineering tools used day-to-day.
               </p>
             </div>
             <ChevronDown

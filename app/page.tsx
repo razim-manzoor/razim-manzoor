@@ -1,7 +1,14 @@
-import { AudiencePageLayout } from "@/components/composite/AudiencePageLayout";
+import { redirect } from "next/navigation";
+import EditorialPortfolio from "@/components/composite/EditorialPortfolio";
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
   const { view } = await searchParams;
-  const initialMode = view === "client" ? "client" : view === "all" ? "all" : "recruiter";
-  return <AudiencePageLayout initialMode={initialMode} />;
+  if (view === "client") {
+    redirect("/services");
+  }
+  return <EditorialPortfolio />;
 }

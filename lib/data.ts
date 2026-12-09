@@ -84,10 +84,10 @@ export const USER_DATA: UserData = {
     linkedin: "https://www.linkedin.com/in/razim-manzoor",
   },
   summary:
-    "MBA in Data Science & Analytics and B.Com graduate working across commercial cost reconciliation, stakeholder requirements, Power BI reporting, SQL/Python analysis, and workflow automation.",
+    "MBA in Data Science and B.Com graduate based in Dubai. I reconcile commercial figures, build Power BI and SQL reports, and automate manual work with Python and practical AI.",
   detailedBio: [
-    "I bridge business operations and technical delivery: mapping workflows, reconciling commercial figures, and building reporting or automation systems that replace manual work.",
-    "Based in Dubai on a Visit Visa (immediate joiner) and open to full-time Business Analyst, Business Intelligence, Commercial Analyst, and Operations Coordinator roles as well as scoped client work.",
+    "I fix messy data, audit commercial numbers, and build reporting or automation tools that cut out manual spreadsheet work.",
+    "In Dubai on a visit visa and ready to join immediately for Business Analysis, BI, Operations, or Automation roles—as well as scoped client work.",
   ],
   stats: [
     { label: "Data Modeling Scale", value: "99,441 Orders" },
@@ -230,7 +230,7 @@ export const USER_DATA: UserData = {
       repoUrl: "https://github.com/razim-manzoor/gcc-omnichannel-retail-control-tower",
       caseStudyHref: "/work/olist-delivery-bi",
       description:
-        "10-table Power BI star schema analyzing 99,441 marketplace orders (83,696 eligible delivered Jan 2017 to Jun 2018), backed by DuckDB/SQL prep and 102 DAX-vs-SQL validation checks.",
+        "Power BI star schema across 99,441 marketplace orders with DuckDB prep and 102 DAX-vs-SQL parity checks.",
       caseStudy:
         "Modeled raw relational marketplace exports into a 10-table star schema (.pbip/TMDL) with 30 DAX measures and a 3-page drillthrough report isolating delivery SLA bottlenecks (19.9d Transit P90) and pre-delivery review timing.",
       problem:
@@ -250,7 +250,7 @@ export const USER_DATA: UserData = {
       link: "/work/direct-mail-audit",
       caseStudyHref: "/work/direct-mail-audit",
       description:
-        "Audited 16,637 × 166 direct-mail portfolio records across 8,297 active drops, isolating 528 scheduled future drops (-$128.3k committed) to reveal true 10.9% matured ROI and 50/50 reconciled checks.",
+        "Python P/L audit across 8,297 campaign drops and 6 accounts—isolated unmatured Q4 spend distorting ROI, with 50/50 checks passing.",
       caseStudy:
         "Built a deterministic Python audit suite with SHA-256 dataset provenance, isolating 13 sentinel dates and 528 unmatured future drops while verifying 50/50 financial identity checks and break-even response hurdles.",
       problem:
@@ -272,7 +272,7 @@ export const USER_DATA: UserData = {
       previewImage: "/work/wideworld8.webp",
       previewAlt: "Wide World 8 global immigration and lead intake live website homepage",
       description:
-        "Production commercial portal for a Dubai advisory firm featuring a 5-step eligibility assessment that assigns reference tracking codes, captures UTM attribution, and routes qualified leads.",
+        "Live advisory website with a 5-step eligibility check, reference tracking codes, and GA4 lead routing.",
       caseStudy:
         "Built structured intake routing, conversion event tracking in GA4, Meta Pixel hooks, and zero-code config files so non-technical staff manage pathways without engineering help.",
       problem:
@@ -295,7 +295,7 @@ export const USER_DATA: UserData = {
       previewImage: "/work/deorganica.webp",
       previewAlt: "De Organica bilingual travel and recruitment live website homepage",
       description:
-        "Production commercial platform for an Armenia travel and recruitment firm, pairing an English and Armenian bilingual storefront with Sanity CMS control and CV/inquiry routing.",
+        "Bilingual English/Armenian travel and staffing platform with Sanity CMS control and direct CV routing.",
       caseStudy:
         "Delivered an embedded Sanity Studio managing 36 bilingual documents with typed fallback data, a tri-modal concierge drawer (Travel, Candidate, Employer), and multipart Resend email dispatch.",
       problem:
@@ -314,7 +314,7 @@ export const USER_DATA: UserData = {
       tech: ["Python", "Pandas", "Streamlit", "SQLite", "REST APIs"],
       link: "https://www.linkedin.com/posts/razim-manzoor_the-operational-efficiency-post-activity-7411345989959147520-ghxo",
       description:
-        "Python overdue-invoice triage workflow segmenting VIP and high-risk accounts with a Streamlit review queue requiring human sign-off on high-value reminders.",
+        "Python overdue-invoice queue that separates VIP and high-risk accounts so finance approves reminders first.",
       caseStudy:
         "Built risk-tier classification rules and a Streamlit approval UI so finance operators review draft reminders before anything goes to key client accounts.",
       problem:
@@ -333,7 +333,7 @@ export const USER_DATA: UserData = {
       tech: ["Ollama", "DeepSeek", "ChromaDB", "BM25 Hybrid Search", "Python"],
       link: "https://www.linkedin.com/posts/razim-manzoor_rag-llm-ai-activity-7313875466493259776-90vf",
       description:
-        "Privacy-first retrieval-augmented generation (RAG) assistant enabling natural-language search across internal PDFs with zero external cloud exposure.",
+        "Private PDF search running locally on Ollama and hybrid retrieval so confidential files stay offline.",
       caseStudy:
         "Paired dense vector embeddings in ChromaDB with BM25 lexical ranking and local Ollama inference to retrieve exact policy clauses and tables cleanly.",
       problem:

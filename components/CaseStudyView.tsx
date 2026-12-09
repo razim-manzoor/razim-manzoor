@@ -50,7 +50,7 @@ export function CaseStudyView({ slug }: { slug: CaseStudySlug }) {
   const sibling = isMail ? OLIST_STUDY : DIRECT_MAIL_STUDY;
 
   return (
-    <div className="portfolio-editorial">
+    <div id="top" className="portfolio-editorial">
       <a className="portfolio-skip" href="#case-main">
         Skip to content
       </a>
@@ -390,7 +390,7 @@ export function CaseStudyView({ slug }: { slug: CaseStudySlug }) {
             <Link href="/#dossier" className="hover:text-[var(--foreground)]">
               Background
             </Link>
-            <Link href="/#services" className="hover:text-[var(--foreground)]">
+            <Link href="/services" className="hover:text-[var(--foreground)]">
               Services
             </Link>
           </div>
