@@ -1,6 +1,6 @@
 # Razim Manzoor portfolio
 
-Current application reference, checked against source on 2026-12-09. Built on the green and Geist editorial composition (`EditorialPortfolio.jsx`, `ServicesPageView.tsx`, `CaseStudyView.tsx`, and `app/editorial.css`), keeping `/` simple and focused for Dubai job hunting while separating consulting scopes and case studies cleanly across dedicated routes.
+Current application reference, checked against source on 2026-12-25. Built on the green and Geist editorial composition (`EditorialPortfolio.jsx`, `ServicesPageView.tsx`, `CaseStudyView.tsx`, and `app/editorial.css`), keeping `/` simple and focused for Dubai job hunting while separating consulting scopes and case studies cleanly across dedicated routes.
 
 ## Routes & visitor journeys
 

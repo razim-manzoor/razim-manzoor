@@ -9,14 +9,14 @@ import {
   type BreakdownBar,
   type CaseStudySlug,
 } from "@/lib/case-studies";
-import { RESUME_URL, WHATSAPP_URL } from "@/lib/contact";
-import { USER_DATA } from "@/lib/data";
+import { ContactFooter } from "@/components/ContactFooter";
+import { hiringWhatsappDraft, RESUME_URL } from "@/lib/contact";
 
 const toneMap: Record<BreakdownBar["tone"], string> = {
-  primary: "bg-[#174d67]",
-  accent: "bg-[#047857]",
-  amber: "bg-[#a65316]",
-  plum: "bg-[#6d4388]",
+  primary: "bg-[var(--viz-teal)]",
+  accent: "bg-[var(--viz-emerald)]",
+  amber: "bg-[var(--viz-amber)]",
+  plum: "bg-[var(--viz-plum)]",
   muted: "bg-[var(--muted)]",
 };
 
@@ -218,7 +218,7 @@ export function CaseStudyView({ slug }: { slug: CaseStudySlug }) {
                           <td className="py-3 px-4 text-right text-[var(--muted)]">
                             {row.ntfBuyers}
                           </td>
-                          <td className="py-3 px-4 text-right text-[#a65316] dark:text-[#fbbf24]">
+                          <td className="py-3 px-4 text-right text-[var(--viz-amber)]">
                             {row.fePL}
                           </td>
                           <td className="py-3 px-4 text-right text-[var(--accent)]">{row.bePL}</td>
@@ -366,36 +366,19 @@ export function CaseStudyView({ slug }: { slug: CaseStudySlug }) {
                 Next case study: {sibling.title} <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <a
-                href={WHATSAPP_URL}
+                href={hiringWhatsappDraft(`${study.title} case study`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="action-primary"
               >
-                Discuss this methodology on WhatsApp <ArrowUpRight size={16} aria-hidden="true" />
+                Discuss this case study on WhatsApp <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
           </section>
         </div>
       </main>
 
-      <footer className="border-t border-[var(--border)] py-8">
-        <div className="site-wrap flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--muted)]">
-          <span>
-            {USER_DATA.name} · {USER_DATA.location}
-          </span>
-          <div className="flex flex-wrap gap-5">
-            <Link href="/#work" className="hover:text-[var(--foreground)]">
-              Selected work
-            </Link>
-            <Link href="/#dossier" className="hover:text-[var(--foreground)]">
-              Background
-            </Link>
-            <Link href="/services" className="hover:text-[var(--foreground)]">
-              Services
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <ContactFooter variant="hiring" sourceLabel={`Case Study: ${study.slug}`} />
     </div>
   );
 }

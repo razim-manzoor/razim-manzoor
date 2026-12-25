@@ -33,6 +33,18 @@
     --feature: #063d2f;
     --feature-ink: #f3faf6;
     --feature-muted: #c3dece;
+    --viz-surface: #ffffff;
+    --viz-surface-alt: #f3f7f5;
+    --viz-border: rgba(15, 23, 42, 0.1);
+    --viz-grid: rgba(15, 23, 42, 0.08);
+    --viz-ink: #0f172a;
+    --viz-muted: #526176;
+    --viz-emerald: #047857;
+    --viz-teal: #0e6f8c;
+    --viz-amber: #b45309;
+    --viz-plum: #7e22ce;
+    --hero-glow: rgba(4, 120, 87, 0.07);
+    --hero-grid: rgba(15, 23, 42, 0.055);
     color-scheme: light;
   }
 
@@ -49,6 +61,18 @@
     --border: rgba(255, 255, 255, 0.08);
     --control-border: #64748b;
     --muted: #94a3b8;
+    --viz-surface: #0e1311;
+    --viz-surface-alt: #141c19;
+    --viz-border: rgba(255, 255, 255, 0.1);
+    --viz-grid: rgba(255, 255, 255, 0.08);
+    --viz-ink: #f1f5f9;
+    --viz-muted: #94a3b8;
+    --viz-emerald: #34d399;
+    --viz-teal: #38bdf8;
+    --viz-amber: #fbbf24;
+    --viz-plum: #c084fc;
+    --hero-glow: rgba(16, 185, 129, 0.12);
+    --hero-grid: rgba(255, 255, 255, 0.045);
     color-scheme: dark;
   }
 
@@ -57,8 +81,8 @@
     scrollbar-color: var(--control-border) var(--background);
   }
 
-  section[id], footer[id], main[id], #audience-content, [id^="tool-"] {
-    scroll-margin-top: 10.5rem;
+  section[id], footer[id], main[id], [id^="tool-"] {
+    scroll-margin-top: 6rem;
   }
 
   [hidden] {

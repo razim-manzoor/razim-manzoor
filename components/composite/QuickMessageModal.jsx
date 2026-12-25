@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Copy, Loader2, Mail, MessageCircle, Send, X } from 'lucide-react';
-import { WHATSAPP_URL } from '@/lib/contact';
+import { emailDraft, hiringWhatsappDraft, WHATSAPP_URL } from '@/lib/contact';
 import { USER_DATA } from '@/lib/data';
 import { trackPortfolioEvent } from '@/lib/telemetry';
 
@@ -23,6 +23,7 @@ export function QuickMessageModal({
   open,
   onClose,
   initialSource = 'Direct Message',
+  inquiryType = 'hiring',
   title = 'Send a message to Razim',
   description = 'Tell me about your project, team, or role. Your message goes straight to my inbox.',
   reduced = false,
@@ -50,6 +51,7 @@ export function QuickMessageModal({
     try {
       await navigator.clipboard.writeText(USER_DATA.contact.email);
       setCopiedEmail(true);
+      trackPortfolioEvent('contact_fallback_click', { channel: 'copy_email', source: initialSource });
       setTimeout(() => setCopiedEmail(false), 2500);
     } catch {
       // Fallback ignored if clipboard is unavailable
@@ -106,11 +108,13 @@ export function QuickMessageModal({
     if (!looksLikeContact(contact)) {
       setErrorMessage('Please enter a valid email address or phone number (at least 7 digits) so I can reply.');
       setStatus('error');
+      trackPortfolioEvent('contact_submit_error', { reason: 'validation_contact', source: initialSource });
       return;
     }
     if (!message.trim()) {
       setErrorMessage('Please include a brief note about your role or project.');
       setStatus('error');
+      trackPortfolioEvent('contact_submit_error', { reason: 'validation_message', source: initialSource });
       return;
     }
 
@@ -126,6 +130,7 @@ export function QuickMessageModal({
           contact: contact.trim(),
           notes: message.trim(),
           source: initialSource,
+          inquiryType,
           hp: honeypot,
         }),
       });
@@ -134,20 +139,25 @@ export function QuickMessageModal({
       if (!res.ok) {
         setErrorMessage(data.error || 'Could not send message. Please use WhatsApp or your local email app.');
         setStatus('error');
+        trackPortfolioEvent('contact_submit_error', { reason: `http_${res.status}`, source: initialSource });
         return;
       }
 
       setStatus('success');
-      trackPortfolioEvent('quick_message_sent', { source: initialSource });
+      trackPortfolioEvent('quick_message_sent', { source: initialSource, inquiryType });
     } catch {
       setErrorMessage('Network connection error. Please try WhatsApp or your local email app.');
       setStatus('error');
+      trackPortfolioEvent('contact_submit_error', { reason: 'network', source: initialSource });
     }
   };
 
-  const mailtoFallback = `mailto:${USER_DATA.contact.email}?subject=${encodeURIComponent(
-    `Inquiry from ${name || 'Portfolio Visitor'}`
-  )}&body=${encodeURIComponent(message)}`;
+  const mailtoSubject =
+    inquiryType === 'hiring'
+      ? `Dubai Hiring Inquiry${name ? ` — ${name}` : ''}`
+      : `Inquiry from ${name || 'Portfolio Visitor'}`;
+  const mailtoFallback = emailDraft(message, mailtoSubject);
+  const whatsappFallback = inquiryType === 'hiring' ? hiringWhatsappDraft() : WHATSAPP_URL;
 
   return (
     <AnimatePresence>
@@ -205,9 +215,10 @@ export function QuickMessageModal({
                     Done
                   </button>
                   <a
-                    href={WHATSAPP_URL}
+                    href={whatsappFallback}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackPortfolioEvent('contact_fallback_click', { channel: 'whatsapp_success', source: initialSource })}
                     className="action-secondary min-h-11 px-6 text-sm font-semibold"
                   >
                     <MessageCircle size={16} aria-hidden="true" /> Continue on WhatsApp
@@ -284,7 +295,7 @@ export function QuickMessageModal({
                   </div>
 
                   {status === 'error' && (
-                    <p role="alert" className="text-xs font-medium text-rose-500">
+                    <p role="alert" className="text-xs font-medium text-rose-700 dark:text-rose-400">
                       {errorMessage}
                     </p>
                   )}
@@ -318,9 +329,10 @@ export function QuickMessageModal({
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)]">
                   <div className="flex flex-wrap items-center gap-1">
                     <a
-                      href={WHATSAPP_URL}
+                      href={whatsappFallback}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackPortfolioEvent('contact_fallback_click', { channel: 'whatsapp', source: initialSource })}
                       className="inline-flex min-h-11 items-center gap-1.5 px-2 transition-colors hover:text-[var(--foreground)]"
                     >
                       <MessageCircle size={14} aria-hidden="true" /> WhatsApp
@@ -343,6 +355,7 @@ export function QuickMessageModal({
                   </div>
                   <a
                     href={mailtoFallback}
+                    onClick={() => trackPortfolioEvent('contact_fallback_click', { channel: 'mailto', source: initialSource })}
                     className="inline-flex min-h-11 items-center gap-1.5 px-2 transition-colors hover:text-[var(--foreground)]"
                   >
                     <Mail size={14} aria-hidden="true" /> Open email app

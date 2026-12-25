@@ -102,3 +102,19 @@ test("formats plain text and HTML emails containing structured project brief", (
   assert.ok(html.includes("mailto:sara@example.com"));
   assert.ok(html.includes("Custom Knowledge &amp; AI Assistant (RAG)"));
 });
+
+test("classifies hiring inquiries separately from project briefs", () => {
+  const { data } = sanitizeContactPayload({
+    name: "Nadia",
+    contact: "nadia@dubai-ops.ae",
+    notes: "Interested in scheduling an interview for our BI Analyst role.",
+    source: "Portfolio Contact",
+    inquiryType: "hiring",
+  });
+
+  assert.equal(data.inquiryType, "hiring");
+  assert.equal(data.source, "Portfolio Contact");
+  assert.ok(formatPlainTextEmail(data).includes("New Hiring Inquiry"));
+  assert.ok(formatPlainTextEmail(data).includes("Role / Hiring Notes:"));
+  assert.ok(formatHtmlEmail(data).includes("New Hiring Inquiry"));
+});

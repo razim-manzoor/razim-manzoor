@@ -1,31 +1,20 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { trackPortfolioEvent } from "@/lib/telemetry";
 
-export interface SpecimenMetric {
-  label: string;
-  value: string;
-  toneClass: string;
-}
+const ease = [0.16, 1, 0.3, 1] as const;
 
-export interface SpecimenBar {
-  label: string;
-  ratio: number;
-  value: string;
-  barClass: string;
-  labelClass?: string;
-  valueClass?: string;
-}
-
-export interface SpecimenSlice {
+export interface SpecimenView {
   id: string;
   tabLabel: string;
-  sectionTitle: string;
-  sectionMeta: string;
-  kpis: [SpecimenMetric, SpecimenMetric, SpecimenMetric];
-  bars: [SpecimenBar, SpecimenBar, SpecimenBar];
+  heroValue: string;
+  heroLabel: string;
+  heroTone?: string;
+  meta: string;
   footnote: string;
+  chart: ReactNode;
 }
 
 interface SpecimenPlateProps {
@@ -33,7 +22,7 @@ interface SpecimenPlateProps {
   brandTitle: string;
   ariaLabel: string;
   tabsAriaLabel: string;
-  slices: SpecimenSlice[];
+  views: SpecimenView[];
 }
 
 export function SpecimenPlate({
@@ -41,15 +30,16 @@ export function SpecimenPlate({
   brandTitle,
   ariaLabel,
   tabsAriaLabel,
-  slices,
+  views,
 }: SpecimenPlateProps) {
-  const [active, setActive] = useState(slices[0]?.id ?? "");
-  const current = slices.find((slice) => slice.id === active) ?? slices[0];
+  const [active, setActive] = useState(views[0]?.id ?? "");
+  const reduced = useReducedMotion();
+  const current = views.find((view) => view.id === active) ?? views[0];
   const panelId = `${projectId}-specimen-panel`;
 
-  const selectSlice = (sliceId: string) => {
-    setActive(sliceId);
-    trackPortfolioEvent("specimen_slice", { project: projectId, slice: sliceId });
+  const selectView = (viewId: string) => {
+    setActive(viewId);
+    trackPortfolioEvent("specimen_slice", { project: projectId, slice: viewId });
   };
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -57,105 +47,115 @@ export function SpecimenPlate({
     event.preventDefault();
     const nextIndex =
       event.key === "ArrowRight"
-        ? (index + 1) % slices.length
-        : (index - 1 + slices.length) % slices.length;
-    const nextId = slices[nextIndex].id;
-    selectSlice(nextId);
+        ? (index + 1) % views.length
+        : (index - 1 + views.length) % views.length;
+    const nextId = views[nextIndex].id;
+    selectView(nextId);
     document.getElementById(`${projectId}-tab-${nextId}`)?.focus();
   };
 
   return (
     <div
-      className="relative flex h-full w-full min-w-0 flex-col justify-between overflow-hidden bg-white text-[#172c3a]"
+      className="relative flex h-full w-full min-w-0 flex-col justify-between overflow-hidden bg-[var(--viz-surface)] text-[var(--viz-ink)]"
       aria-label={ariaLabel}
     >
-      {/* Ink Header + Slicer Tabs */}
-      <div className="flex min-w-0 items-center justify-between gap-2 bg-[#0f1e2e] px-3.5 py-2 text-white">
-        <p className="min-w-0 truncate text-[12px] font-semibold leading-snug tracking-tight text-white">
-          {brandTitle}
-        </p>
-        <div role="tablist" aria-label={tabsAriaLabel} className="flex shrink-0 items-center gap-0.5">
-          {slices.map((slice, index) => {
-            const selected = slice.id === active;
+      {/* Subtle Theme-Native Header + Sliding Tab Switcher */}
+      <div className="flex min-w-0 items-center justify-between gap-2 border-b border-[var(--viz-border)] bg-[var(--viz-surface-alt)] px-3.5 py-2 sm:px-4">
+        <div className="flex min-w-0 items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 shrink-0 rounded-full bg-[var(--viz-emerald)]"
+          />
+          <p className="min-w-0 truncate text-[12px] font-semibold tracking-tight text-[var(--viz-ink)]">
+            {brandTitle}
+          </p>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label={tabsAriaLabel}
+          className="relative flex shrink-0 items-center gap-0.5 rounded-md border border-[var(--viz-border)] bg-[var(--viz-surface)] p-0.5"
+        >
+          {views.map((view, index) => {
+            const selected = view.id === active;
             return (
               <button
-                key={slice.id}
-                id={`${projectId}-tab-${slice.id}`}
+                key={view.id}
+                id={`${projectId}-tab-${view.id}`}
                 type="button"
                 role="tab"
                 aria-selected={selected}
                 aria-controls={panelId}
                 tabIndex={selected ? 0 : -1}
-                onClick={() => selectSlice(slice.id)}
+                onClick={() => selectView(view.id)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`min-h-7 rounded px-2 py-0.5 text-[12px] font-medium leading-snug transition-colors ${
-                  selected ? "bg-[#174d67] text-white" : "text-[#b9cad8] hover:text-white"
+                className={`relative z-10 inline-flex min-h-10 items-center justify-center rounded px-2.5 text-[12px] font-medium transition-colors sm:min-h-7 sm:px-2.5 ${
+                  selected
+                    ? "text-[var(--viz-ink)]"
+                    : "text-[var(--viz-muted)] hover:text-[var(--viz-ink)]"
                 }`}
               >
-                {slice.tabLabel}
+                {selected && (
+                  <motion.span
+                    layoutId={`${projectId}-active-pill`}
+                    aria-hidden="true"
+                    transition={reduced ? { duration: 0 } : { duration: 0.22, ease }}
+                    className="absolute inset-0 -z-10 rounded bg-[var(--viz-surface-alt)] ring-1 ring-[var(--viz-border)]"
+                  />
+                )}
+                {view.tabLabel}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Live Specimen Body */}
+      {/* Main Chart Body */}
       <div
         id={panelId}
         role="tabpanel"
         aria-labelledby={`${projectId}-tab-${current.id}`}
-        className="flex min-w-0 flex-1 flex-col justify-between"
+        className="flex min-w-0 flex-1 flex-col justify-between px-4 pt-3 pb-3 sm:px-5"
       >
-        {/* Ruled KPI Strip */}
-        <div className="grid min-w-0 grid-cols-3 divide-x divide-[#dce4ec] border-b border-[#dce4ec] px-3.5 py-2.5">
-          {current.kpis.map((kpi, idx) => (
-            <div
-              key={kpi.label}
-              className={`min-w-0 ${idx === 0 ? "pr-2.5" : idx === 1 ? "px-2.5" : "pl-2.5"}`}
-            >
-              <span className="block truncate text-[12px] leading-snug text-[#526474]">
-                {kpi.label}
-              </span>
-              <span
-                className={`mt-0.5 block truncate text-[20px] font-bold leading-none tabular-nums ${kpi.toneClass}`}
-              >
-                {kpi.value}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Breakdown Bars */}
-        <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 bg-[#f4f7f8] px-3.5 py-2.5">
-          <div className="flex min-w-0 items-center justify-between gap-2 text-[12px] leading-snug">
-            <span className="truncate font-semibold text-[#172c3a]">{current.sectionTitle}</span>
-            <span className="shrink-0 font-mono text-[#526474]">{current.sectionMeta}</span>
-          </div>
-
-          <div className="space-y-1.5 text-[12px] leading-snug tabular-nums">
-            {current.bars.map((bar) => (
-              <div
-                key={bar.label}
-                className="grid min-w-0 grid-cols-[76px_minmax(0,1fr)_64px] items-center gap-2"
-              >
-                <span className={`truncate ${bar.labelClass ?? "text-[#526474]"}`}>{bar.label}</span>
-                <div className="h-1.5 overflow-hidden bg-[#dce4ec]">
-                  <div
-                    className={`h-full w-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${bar.barClass}`}
-                    style={{ transform: `scaleX(${bar.ratio})` }}
-                  />
-                </div>
-                <span className={`text-right ${bar.valueClass ?? "font-semibold text-[#172c3a]"}`}>
-                  {bar.value}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={current.id}
+            initial={reduced ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduced ? undefined : { opacity: 0, y: -3 }}
+            transition={{ duration: reduced ? 0 : 0.18, ease }}
+            className="flex min-w-0 flex-1 flex-col justify-between gap-2"
+          >
+            {/* Primary Metric Callout */}
+            <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1 sm:flex-nowrap">
+              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5 sm:flex-nowrap">
+                <span
+                  className={`shrink-0 whitespace-nowrap text-[24px] font-semibold leading-none tracking-tight tabular-nums sm:text-[26px] ${
+                    current.heroTone ?? "text-[var(--viz-ink)]"
+                  }`}
+                >
+                  {current.heroValue}
+                </span>
+                <span className="text-[12px] font-medium leading-snug text-[var(--viz-muted)]">
+                  {current.heroLabel}
                 </span>
               </div>
-            ))}
-          </div>
+              <span className="shrink-0 whitespace-nowrap font-mono text-[11.5px] text-[var(--viz-muted)] tabular-nums">
+                {current.meta}
+              </span>
+            </div>
 
-          <p className="truncate border-t border-[#dce4ec] pt-2 text-[12px] leading-snug text-[#526474]">
-            {current.footnote}
-          </p>
-        </div>
+            {/* Crisp Responsive SVG Visualization */}
+            <div className="flex min-h-[146px] flex-1 items-center justify-center py-0.5">
+              {current.chart}
+            </div>
+
+            {/* Grounded Footnote */}
+            <p className="border-t border-[var(--viz-border)] pt-2 text-[12px] leading-snug text-[var(--viz-muted)]">
+              {current.footnote}
+            </p>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );

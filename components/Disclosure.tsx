@@ -17,8 +17,8 @@ interface DisclosureProps {
 }
 
 /**
- * GPU-friendly disclosure using CSS grid-template-rows (0fr -> 1fr) + opacity,
- * avoiding height: auto layout thrashing across accordion opens.
+ * Accessible disclosure using CSS grid-template-rows (0fr -> 1fr) + opacity,
+ * avoiding manual height: auto JS measurements across accordion opens.
  */
 export function Disclosure({
   label,

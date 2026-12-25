@@ -12,7 +12,7 @@ import { OlistArtifact } from '@/components/OlistArtifact';
 import { DirectMailArtifact } from '@/components/DirectMailArtifact';
 import { ContactFooter } from '@/components/ContactFooter';
 import { USER_DATA } from '@/lib/data';
-import { RESUME_URL, WHATSAPP_URL } from '@/lib/contact';
+import { hiringWhatsappDraft, RESUME_URL } from '@/lib/contact';
 import { trackPortfolioEvent } from '@/lib/telemetry';
 import portrait from '../../public/profilepic.jpeg';
 
@@ -46,10 +46,10 @@ function Opening({ reduced }) {
       <div className="opening-body">
         <div className="opening-copy">
           <h2>
-            Data, Power BI<br /><span>&amp; practical AI.</span>
+            Business Analysis,<br /><span>Power BI &amp; Operations.</span>
           </h2>
           <p>
-            I clean messy data, build Power BI and SQL reports, and automate manual work with Python and practical AI. Based in Dubai with an MBA in Data Science and B.Com—available immediately.
+            I reconcile commercial numbers, build Power BI, SQL, and Excel reports, and automate manual workflows with Python and practical AI. Based in Dubai with an MBA in Data Science and B.Com—ready to join immediately.
           </p>
           <div className="opening-actions">
             <a
@@ -151,7 +151,7 @@ function SelectedWork() {
                     <Link
                       href={project.caseStudyHref}
                       className="editorial-link"
-                      onClick={() => trackPortfolioEvent('case_study_open', { slug: project.id })}
+                      onClick={() => trackPortfolioEvent('case_study_open', { slug: project.slug || project.id })}
                     >
                       Open case study <ArrowRight size={15} aria-hidden="true" />
                     </Link>
@@ -257,7 +257,7 @@ function Hiring({ reduced, onOpenMessage }) {
               <Download size={17} aria-hidden="true" /> Download résumé PDF
             </a>
             <a
-              href={WHATSAPP_URL}
+              href={hiringWhatsappDraft()}
               target="_blank"
               rel="noopener noreferrer"
               className="editorial-link"
@@ -267,7 +267,10 @@ function Hiring({ reduced, onOpenMessage }) {
             </a>
             <button
               type="button"
-              onClick={onOpenMessage}
+              onClick={() => {
+                trackPortfolioEvent('contact_modal_open', { location: 'background' });
+                onOpenMessage();
+              }}
               className="editorial-link"
             >
               <Mail size={16} aria-hidden="true" /> Send an email
@@ -333,7 +336,13 @@ function Hiring({ reduced, onOpenMessage }) {
               </ul>
             </Disclosure>
 
-            <a href={USER_DATA.contact.linkedin} target="_blank" rel="noopener noreferrer" className="editorial-link">
+            <a
+              href={USER_DATA.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-link"
+              onClick={() => trackPortfolioEvent('contact_fallback_click', { channel: 'linkedin', location: 'background' })}
+            >
               LinkedIn profile <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>

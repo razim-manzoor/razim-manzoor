@@ -1,5 +1,6 @@
 export interface ProjectItem {
   id: string;
+  slug?: string;
   title: string;
   kind: "BI & SQL Case Study" | "Live Website" | "Anonymized Client Case" | "Applied AI Prototype";
   metric: string;
@@ -150,7 +151,7 @@ export const USER_DATA: UserData = {
       "SQL (PostgreSQL, DuckDB) & Dimensional Modeling",
       "Python (Pandas, Plotly, Streamlit, FastAPI)",
       "Advanced Excel (XLOOKUP, Pivot Tables)",
-      "Power Automate, UiPath RPA & IBM BAW",
+      "Power Automate, UiPath RPA & IBM Business Automation Workflow (BAW)",
       "CRM Pipelines, GA4 Attribution & SQLite",
       "Next.js, TypeScript & Sanity CMS",
       "Local RAG (Ollama, ChromaDB, BM25)",
@@ -221,16 +222,17 @@ export const USER_DATA: UserData = {
   projects: [
     {
       id: "olist-bi",
+      slug: "olist-delivery-bi",
       title: "Olist Marketplace Delivery & Customer Experience BI",
       kind: "BI & SQL Case Study",
-      metric: "99,441 Orders · 102 Parity Checks",
+      metric: "Public Dataset · All 102 Checks Passed",
       serviceTrack: "Business Intelligence & Data Modeling",
-      tech: ["Power BI", "DAX", "Power Query", "DuckDB", "SQL", "PBIP / TMDL"],
+      tech: ["Power BI", "DAX", "Power Query", "DuckDB (SQL)", "Version-Controlled PBIP"],
       link: "https://github.com/razim-manzoor/gcc-omnichannel-retail-control-tower",
       repoUrl: "https://github.com/razim-manzoor/gcc-omnichannel-retail-control-tower",
       caseStudyHref: "/work/olist-delivery-bi",
       description:
-        "Power BI star schema across 99,441 marketplace orders with DuckDB prep and 102 DAX-vs-SQL parity checks.",
+        "Public e-commerce Power BI star schema (99,441 total orders; 86,288 modeled) where all 102 metrics matched raw SQL with zero mismatch.",
       caseStudy:
         "Modeled raw relational marketplace exports into a 10-table star schema (.pbip/TMDL) with 30 DAX measures and a 3-page drillthrough report isolating delivery SLA bottlenecks (19.9d Transit P90) and pre-delivery review timing.",
       problem:
@@ -242,15 +244,16 @@ export const USER_DATA: UserData = {
     },
     {
       id: "campaign-ops",
+      slug: "direct-mail-audit",
       title: "Direct-Mail P/L Audit & Response Analytics",
       kind: "Anonymized Client Case",
-      metric: "50/50 Audit Checks · 16,637 Rows",
+      metric: "All 50 Checks Passed · 16,637 Rows",
       serviceTrack: "Commercial Audit & Python Analytics",
       tech: ["Python", "Pandas", "Plotly", "Financial Audit", "Cohort Analysis"],
       link: "/work/direct-mail-audit",
       caseStudyHref: "/work/direct-mail-audit",
       description:
-        "Python P/L audit across 8,297 campaign drops and 6 accounts—isolated unmatured Q4 spend distorting ROI, with 50/50 checks passing.",
+        "Anonymized USD campaign P/L audit (16,637 ledger rows; 8,297 active drops across 6 accounts)—isolated unmatured Q4 spend distorting ROI, all 50 checks passed.",
       caseStudy:
         "Built a deterministic Python audit suite with SHA-256 dataset provenance, isolating 13 sentinel dates and 528 unmatured future drops while verifying 50/50 financial identity checks and break-even response hurdles.",
       problem:
@@ -272,7 +275,7 @@ export const USER_DATA: UserData = {
       previewImage: "/work/wideworld8.webp",
       previewAlt: "Wide World 8 global immigration and lead intake live website homepage",
       description:
-        "Live advisory website with a 5-step eligibility check, reference tracking codes, and GA4 lead routing.",
+        "Live operations and intake website with a 5-step eligibility check, reference tracking codes, and GA4 lead routing.",
       caseStudy:
         "Built structured intake routing, conversion event tracking in GA4, Meta Pixel hooks, and zero-code config files so non-technical staff manage pathways without engineering help.",
       problem:
@@ -286,7 +289,7 @@ export const USER_DATA: UserData = {
       id: "deorganica",
       title: "De Organica: Bilingual Travel & Recruitment Platform",
       kind: "Live Website",
-      metric: "Live Site · EN / HY Bilingual CMS",
+      metric: "Live Site · English / Armenian CMS",
       serviceTrack: "Full-Stack Platform & CMS Workflows",
       tech: ["Next.js 15", "TypeScript", "Sanity CMS", "Tailwind CSS", "Resend API"],
       link: "https://deorganica.am",
@@ -295,7 +298,7 @@ export const USER_DATA: UserData = {
       previewImage: "/work/deorganica.webp",
       previewAlt: "De Organica bilingual travel and recruitment live website homepage",
       description:
-        "Bilingual English/Armenian travel and staffing platform with Sanity CMS control and direct CV routing.",
+        "Bilingual English/Armenian travel and staffing operations portal with self-serve CMS control and structured CV routing.",
       caseStudy:
         "Delivered an embedded Sanity Studio managing 36 bilingual documents with typed fallback data, a tri-modal concierge drawer (Travel, Candidate, Employer), and multipart Resend email dispatch.",
       problem:

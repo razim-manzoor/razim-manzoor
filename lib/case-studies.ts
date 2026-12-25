@@ -29,7 +29,7 @@ export const DIRECT_MAIL_STUDY = {
   metrics: [
     { label: "Active FY Scope", value: "8,297 drops", note: "From 16,637 × 166 raw ledger" },
     { label: "Matured ROI (<= Oct 28)", value: "10.9%", note: "+$723.0k profit vs 8.8% blended" },
-    { label: "Audit Matrix", value: "50 / 50 pass", note: "Rollups, P/L, LTV & lineage" },
+    { label: "Audit Matrix", value: "All 50 pass", note: "Rollups, P/L, LTV & lineage" },
     { label: "Total Mail Volume", value: "6,479,101", note: "$0.7331 CPP · 50,905 orders" },
   ],
   cohortIsolation: [
@@ -149,22 +149,23 @@ export const DIRECT_MAIL_STUDY = {
     },
   ] satisfies AuditGroup[],
   caveats: [
-    "Confidentiality preservation: Client agency identity, operating brand names, supplier list titles, raw campaign keycodes, and SKU identifiers are redacted and mapped to anonymized tiers (Account A–F).",
+    "Confidentiality preservation: Client agency identity, operating brand names, supplier list titles, raw campaign keycodes, and SKU identifiers are redacted and mapped to anonymized tiers (Account A–F). This is an international USD direct-mail portfolio, separate from Dubai-local accounts.",
+    "Order-count reconciliation: Channel counts (53,137 gross order touches across reply/phone/web/other) exceed 50,905 net orders because gross touches include multi-channel attribution and refunded/returned orders.",
     "Observational cohort timing: Drops mailed after Oct 28 represent active future schedules whose mail-in response curve had not yet matured at snapshot extraction.",
   ],
 };
 
 export const OLIST_STUDY = {
   slug: "olist-delivery-bi" as const,
-  eyebrow: "Power BI · Star Schema · DuckDB / SQL Validation",
+  eyebrow: "Public Benchmark · Power BI · Star Schema · DuckDB / SQL Validation",
   title: "Olist Marketplace Delivery & Customer Experience BI",
   subtitle:
-    "Modeled 99,441 historical Brazilian e-commerce orders into a 10-table multi-grain Power BI (.pbip / TMDL) star schema backed by SQL prep and 102 live DAX-vs-SQL validation checks.",
+    "Modeled 99,441 public Brazilian e-commerce orders (86,288 modeled source rows; 83,696 eligible delivered) into a 10-table multi-grain Power BI (version-controlled PBIP / TMDL) star schema where all 102 Power BI metrics matched raw SQL checks.",
   metrics: [
-    { label: "Total Source Orders", value: "86,288", note: "99,441 total · 83,696 eligible delivered" },
+    { label: "Modeled Source Orders", value: "86,288", note: "99,441 raw · 83,696 eligible delivered" },
     { label: "Missed SLA Rate", value: "7.1%", note: "5,930 late of 83,696 (Jan 2017–Jun 2018)" },
     { label: "P90 Total Elapsed", value: "24.1d", note: "Transit stage dominates at 19.9d P90" },
-    { label: "DAX-vs-SQL Checks", value: "102 / 102", note: "Zero drift across 13 filter contexts" },
+    { label: "DAX-vs-SQL Checks", value: "All 102 pass", note: "Zero drift across 13 filter slices" },
   ],
   stageTails: [
     {
@@ -234,7 +235,7 @@ export const OLIST_STUDY = {
     { context: "Milestone Stage Tails (3 contexts)", checks: "6 / 6", scope: "Approval, Handling, and Transit P90 + median bounds" },
   ],
   caveats: [
-    "Historical scope: Retains original 2016–2018 Brazilian marketplace dataset context and BRL currency.",
+    "Historical public dataset: Uses the public 2016–2018 Brazilian Olist marketplace dataset (BRL). Order funnel: 99,441 raw → 86,288 modeled source → 83,696 eligible delivered → 82,961 valid-stage (82,633 single-seller). Hosted in the broader gcc-omnichannel-retail-control-tower repository as a reusable retail control-tower template.",
     "Non-causal framing: Seller benchmarks establish statistical association and mix-controlled priority for ops investigation, not causal savings or SLA liability.",
   ],
   repoUrl: "https://github.com/razim-manzoor/gcc-omnichannel-retail-control-tower",

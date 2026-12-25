@@ -1,6 +1,6 @@
 # Application architecture
 
-Source reference checked 2026-12-09. Multi-route App Router composition separating the focused `/` portfolio & Dubai hiring showcase from dedicated `/services` consulting and `/work/[slug]` deep-dive case studies.
+Source reference checked 2026-12-25. Multi-route App Router composition separating the focused `/` portfolio & Dubai hiring showcase from dedicated `/services` consulting and `/work/[slug]` deep-dive case studies.
 
 ## Runtime
 

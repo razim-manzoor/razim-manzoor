@@ -2,16 +2,23 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { USER_DATA } from "@/lib/data";
 
 const groups = [
-  { title: "Business & operations analysis", tools: ["Process mapping (BPMN)", "Requirements & BRDs", "Cost reconciliation", "KPI reporting & SOPs", "Client onboarding", "Stakeholder coordination"], detail: "Mapping operational workflows, reconciling financial exceptions, and defining measurable requirements." },
-  { title: "Data & BI reporting", tools: ["Power BI", "DAX / Power Query", "SQL (Postgres, DuckDB)", "Python (Pandas, Plotly)", "Advanced Excel", "Data validation"], detail: "Dimensional modeling, cross-source reconciliation, and reproducible operational metrics." },
-  { title: "Workflow & AI automation", tools: ["Power Automate", "UiPath RPA", "IBM BAW", "Local RAG (Ollama, BM25)", "Human-in-the-loop", "n8n / Webhooks"], detail: "Automating recurring finance and operations handoffs with review controls and private document search." },
-  { title: "Web & client portals", tools: ["Next.js / React", "TypeScript", "Sanity CMS", "Cloudflare Workers / D1", "SQLite CRMs", "GA4 attribution"], detail: "Commercial intake portals, CMS workflows, and lightweight CRM backends." },
+  {
+    title: "Business & operations analysis",
+    tools: USER_DATA.skills.business,
+    detail: "Mapping operational workflows, reconciling financial exceptions, and defining measurable requirements.",
+  },
+  {
+    title: "BI, data, automation & platforms",
+    tools: USER_DATA.skills.technical,
+    detail: "Dimensional modeling, SQL reconciliation, workflow automation, private document search, and client portals.",
+  },
 ];
 
 export default function SkillsGrid() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
 
   return (
     <section id="skills" tabIndex={-1} className="pb-12 md:pb-16">
@@ -29,7 +36,7 @@ export default function SkillsGrid() {
                 Tools &amp; stack
               </h2>
               <p className="mt-2 text-sm text-[var(--muted)]">
-                BI, analytics, practical AI, and web engineering tools used day-to-day.
+                Business analysis, Power BI, SQL, Advanced Excel, automation, and web delivery tools.
               </p>
             </div>
             <ChevronDown

@@ -76,9 +76,9 @@ export default function NavBar({ activeSection }: { activeSection?: string } = {
         <nav aria-label="Primary navigation" className="site-nav">
           <Link
             href={isHome ? "#top" : "/"}
-            className="inline-flex min-h-11 items-center text-lg font-black tracking-tight"
+            className="inline-flex min-h-11 items-center text-[26px] font-semibold lowercase tracking-tight"
           >
-            RAZIM<span className="text-[var(--accent)]">.</span>
+            razim<span className="text-[var(--accent)]">.</span>
           </Link>
 
           <div className="hidden items-center gap-6 lg:flex">

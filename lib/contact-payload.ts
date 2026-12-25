@@ -9,6 +9,7 @@ export interface ContactPayload {
   tools?: string;
   deadline?: string;
   source?: string;
+  inquiryType?: "hiring" | "project";
   hp?: string;
 }
 
@@ -18,6 +19,7 @@ export interface SanitizedContactData {
   contact: string;
   notes: string;
   source: string;
+  inquiryType: "hiring" | "project";
   timeline: string;
   tools: string;
   deadline: string;
@@ -41,6 +43,7 @@ export function sanitizeContactPayload(body: ContactPayload): { error?: string; 
         contact: "",
         notes: "",
         source: "",
+        inquiryType: "project",
         timeline: "",
         tools: "",
         deadline: "",
@@ -54,12 +57,16 @@ export function sanitizeContactPayload(body: ContactPayload): { error?: string; 
   const name = (body.name || "").trim().slice(0, 160);
   const contact = (body.contact || "").trim().slice(0, 160);
   const notes = (body.notes || body.message || "").trim().slice(0, 3000);
-  const source = (body.source || "Project Planner").trim().slice(0, 100);
+  const needs = Array.isArray(body.needs) ? body.needs.map(n => String(n).slice(0, 100)).filter(Boolean) : [];
+  const services = Array.isArray(body.services) ? body.services.map(s => String(s).slice(0, 150)).filter(Boolean) : [];
+  const inquiryType: "hiring" | "project" =
+    body.inquiryType === "hiring" || (body.inquiryType !== "project" && services.length === 0 && /portfolio|hiring|background|case study/i.test(body.source || ""))
+      ? "hiring"
+      : "project";
+  const source = (body.source || (inquiryType === "hiring" ? "Portfolio Contact" : "Project Planner")).trim().slice(0, 100);
   const timeline = (body.timeline || "").trim().slice(0, 200);
   const tools = (body.tools || "").trim().slice(0, 300);
   const deadline = (body.deadline || "").trim().slice(0, 160);
-  const needs = Array.isArray(body.needs) ? body.needs.map(n => String(n).slice(0, 100)).filter(Boolean) : [];
-  const services = Array.isArray(body.services) ? body.services.map(s => String(s).slice(0, 150)).filter(Boolean) : [];
 
   if (!contact && !notes && services.length === 0) {
     return { error: "Please provide a contact method or project details before submitting." };
@@ -75,6 +82,7 @@ export function sanitizeContactPayload(body: ContactPayload): { error?: string; 
       contact,
       notes,
       source,
+      inquiryType,
       timeline,
       tools,
       deadline,
@@ -87,8 +95,13 @@ export function sanitizeContactPayload(body: ContactPayload): { error?: string; 
 }
 
 export function formatPlainTextEmail(data: SanitizedContactData): string {
+  const heading =
+    data.inquiryType === "hiring"
+      ? `New Hiring Inquiry from razim.work (${data.source})`
+      : `New Inquiry from razim.work (${data.source})`;
+  const notesLabel = data.inquiryType === "hiring" ? "Role / Hiring Notes:" : "Project Details / Notes:";
   const lines = [
-    `New Inquiry from razim.work (${data.source})`,
+    heading,
     "========================================",
     data.name ? `From: ${data.name}` : null,
     data.contact ? `Contact: ${data.contact}` : null,
@@ -97,7 +110,7 @@ export function formatPlainTextEmail(data: SanitizedContactData): string {
     data.timeline ? `Starting Point: ${data.timeline}` : null,
     data.tools ? `Current Tools / Stack: ${data.tools}` : null,
     data.deadline ? `Target Date: ${data.deadline}` : null,
-    data.notes ? `\nProject Details / Notes:\n${data.notes}` : null,
+    data.notes ? `\n${notesLabel}\n${data.notes}` : null,
     "\n----------------------------------------",
     `Sent: ${new Date().toISOString()}`,
   ].filter(Boolean);
@@ -118,7 +131,7 @@ export function formatHtmlEmail(data: SanitizedContactData): string {
   return `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 620px; margin: 0 auto; padding: 24px; color: #1e293b; background-color: #f8fafc; border-radius: 12px;">
       <div style="background-color: #0d2818; padding: 20px 24px; border-radius: 8px 8px 0 0; color: #ffffff;">
-        <h1 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">New Inquiry · razim.work</h1>
+        <h1 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">${data.inquiryType === "hiring" ? "New Hiring Inquiry" : "New Inquiry"} · razim.work</h1>
         <p style="margin: 4px 0 0; font-size: 13px; color: #86efac;">Source: ${escapeHtml(data.source)}</p>
       </div>
       
@@ -159,7 +172,7 @@ export function formatHtmlEmail(data: SanitizedContactData): string {
 
         ${data.notes ? `
           <div style="margin-top: 20px;">
-            <h4 style="margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b;">Project Details & Notes</h4>
+            <h4 style="margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b;">${data.inquiryType === "hiring" ? "Role / Hiring Notes" : "Project Details & Notes"}</h4>
             <div style="padding: 16px; background-color: #f8fafc; border-left: 3px solid #059669; border-radius: 4px; font-size: 14px; line-height: 1.6; color: #1e293b; white-space: pre-wrap;">${escapeHtml(data.notes)}</div>
           </div>
         ` : ""}
